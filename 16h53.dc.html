@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/nocturne-2f0d831e-e030-4315-b516-dd766d15687f/styles.css">
+<script src="_ds/nocturne-2f0d831e-e030-4315-b516-dd766d15687f/_ds_bundle.js"></script>
+<script src="./image-slot.js"></script>
+<script src="./posts-data.js"></script>
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<style>
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:#0f111c; }
+  a.navlink { color:color-mix(in srgb, var(--color-text) 74%, transparent); text-decoration:none; font-size:14px; font-family:var(--font-heading); white-space:nowrap; cursor:pointer; }
+  a.navlink:hover { color:var(--color-accent); }
+  .prose { text-wrap:pretty; }
+  .katex { color:inherit; font-size:1.05em; }
+  .katex-display { margin:22px 0 !important; text-align:left; overflow-x:auto; overflow-y:hidden; padding:2px 0; }
+  .katex-display > .katex { text-align:left; }
+  @keyframes emberPulse { 0%,100% { opacity:0.55; } 50% { opacity:0.9; } }
+  .theme-card { cursor:pointer; transition:transform .18s ease, border-color .18s ease, background .18s ease; }
+  .theme-card:hover { transform:translateY(-4px); border-color:var(--color-accent) !important; background:color-mix(in srgb, var(--color-accent-900) 40%, var(--color-section)) !important; }
+  .art-row { cursor:pointer; transition:background .16s ease, border-color .16s ease; }
+  .art-row:hover { background:color-mix(in srgb, var(--color-accent-900) 34%, transparent) !important; border-color:var(--color-accent) !important; }
+  .volet-chip { cursor:pointer; transition:transform .16s ease, border-color .16s ease, background .16s ease; }
+  .volet-chip:hover { transform:translateY(-3px); border-color:var(--color-accent) !important; background:color-mix(in srgb, var(--color-accent-900) 46%, transparent) !important; }
+</style>
+</helmet>
+
+<div style="min-height:100vh; color:var(--color-text); font-family:var(--font-body); background:radial-gradient(1200px 760px at 84% -180px, color-mix(in srgb, var(--color-accent-900) 66%, transparent), transparent 60%), radial-gradient(1100px 820px at -12% 108%, color-mix(in srgb, black 34%, transparent), transparent 55%), var(--color-bg);">
+
+  <nav style="position:sticky; top:0; z-index:60; display:flex; align-items:center; gap:22px; padding:15px 40px; background:color-mix(in srgb, #0f111c 86%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--color-divider); overflow-x:auto;">
+    <a class="navlink" onClick="{{ goHome }}" style="font-size:19px; font-weight:500; color:var(--color-text); margin-right:auto; letter-spacing:-0.01em;">16<span style="color:var(--color-accent);">h</span>53</a>
+    <sc-for list="{{ navThemes }}" as="t" hint-placeholder-count="7">
+      <a class="navlink" onClick="{{ t.open }}">{{ t.short }}</a>
+    </sc-for>
+    <a class="navlink" onClick="{{ openSommaire }}" style="color:var(--color-accent);">Sommaire</a>
+  </nav>
+
+  <!-- ═══════════ HOME ═══════════ -->
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+  <main>
+    <section style="position:relative;">
+      <div style="position:relative; height:min(90vh,820px); min-height:600px; overflow:hidden;">
+        <div class="lighten" style="position:absolute; inset:0; transform:scale(2.35); transform-origin:center;"><image-slot id="heroFire2" shape="rect" src="assets/terre-en-feu.png" fit="contain" placeholder="Terre en feu" style="width:100%; height:100%;"></image-slot></div>
+        <div style="position:absolute; inset:0; background:linear-gradient(180deg, color-mix(in srgb, #0f111c 58%, transparent) 0%, color-mix(in srgb, #0f111c 22%, transparent) 42%, color-mix(in srgb, #0f111c 92%, transparent) 100%);"></div>
+        <div style="position:absolute; inset:0; z-index:1; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; text-align:center; padding:0 40px 64px;">
+          <div style="max-width:1120px;">
+            <div style="font-family:var(--font-heading); font-size:clamp(11px,1vw,13px); letter-spacing:0.3em; text-transform:uppercase; color:var(--color-accent); margin-bottom:14px;">La fin du monde, c'est pour demain&#8239;; à</div>
+            <div style="font-family:var(--font-heading); font-weight:600; font-size:clamp(92px,17vw,224px); line-height:0.78; letter-spacing:-0.05em; text-shadow:0 0 80px color-mix(in srgb, var(--color-accent) 50%, transparent);">16<span style="color:var(--color-accent);">h</span>53</div>
+            <p class="prose" style="max-width:56ch; margin:28px auto 0; font-size:clamp(16px,1.4vw,19px); line-height:1.6; color:color-mix(in srgb, var(--color-text) 88%, transparent);">Comprendre le réchauffement climatique, pour de vrai — la science, les chiffres et les rapports du GIEC, expliqués pas à pas.</p>
+            <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:34px;">
+              <button class="btn btn-primary" onClick="{{ openDossier }}">Commencer le dossier climat</button>
+              <button class="btn btn-ghost" onClick="{{ scrollThemes }}">Explorer par thème</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="position:relative; z-index:1; background:radial-gradient(900px 420px at 85% -40%, color-mix(in srgb, var(--color-section-glow) 66%, transparent), transparent 64%), var(--color-section); border-top:1px solid var(--color-divider); border-bottom:1px solid var(--color-divider);">
+        <div style="max-width:1200px; margin:0 auto; padding:38px 40px; display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:28px;">
+          <div><p style="font-family:var(--font-heading); font-weight:500; font-size:clamp(30px,3.2vw,44px); line-height:1; margin:0; font-feature-settings:'tnum' 1;">+1,55&#8239;°C</p><p style="font-size:12.5px; letter-spacing:0.03em; text-transform:uppercase; margin:11px 0 0; color:color-mix(in srgb, var(--color-text) 62%, transparent);">réchauffement en 2024 vs 1850-1900</p><p style="font-size:11px; margin:6px 0 0; color:var(--color-accent-300);">1ʳᵉ année au-delà de +1,5&#8239;°C · OMM 2024</p></div>
+          <div><p style="font-family:var(--font-heading); font-weight:500; font-size:clamp(30px,3.2vw,44px); line-height:1; margin:0; font-feature-settings:'tnum' 1;">423&#8239;ppm</p><p style="font-size:12.5px; letter-spacing:0.03em; text-transform:uppercase; margin:11px 0 0; color:color-mix(in srgb, var(--color-text) 62%, transparent);">de CO₂ en 2024, contre 280 en 1750</p><p style="font-size:11px; margin:6px 0 0; color:var(--color-accent-300);">record, +3,8 ppm en un an · NOAA</p></div>
+          <div><p style="font-family:var(--font-heading); font-weight:500; font-size:clamp(30px,3.2vw,44px); line-height:1; margin:0; font-feature-settings:'tnum' 1;">57,1&#8239;Gt</p><p style="font-size:12.5px; letter-spacing:0.03em; text-transform:uppercase; margin:11px 0 0; color:color-mix(in srgb, var(--color-text) 62%, transparent);">d'eqCO₂ émis en 2023</p><p style="font-size:11px; margin:6px 0 0; color:var(--color-accent-300);">record mondial · PNUE 2024</p></div>
+          <div><p style="font-family:var(--font-heading); font-weight:500; font-size:clamp(30px,3.2vw,44px); line-height:1; margin:0; font-feature-settings:'tnum' 1;">{{ total }}</p><p style="font-size:12.5px; letter-spacing:0.03em; text-transform:uppercase; margin:11px 0 0; color:color-mix(in srgb, var(--color-text) 62%, transparent);">publications, en version originale</p><p style="font-size:11px; margin:6px 0 0; color:var(--color-accent-300);">archive 2021 → 2024</p></div>
+        </div>
+        <div style="max-width:1200px; margin:0 auto; padding:0 40px 30px; font-size:11.5px; color:color-mix(in srgb, var(--color-text) 46%, transparent);">Indicateurs actualisés en juillet 2026 (OMM, NOAA, PNUE). Les articles ci-dessous conservent les chiffres d'origine de leur date de publication.</div>
+      </div>
+    </section>
+
+    <!-- Featured: le dossier en 6 volets -->
+    <section style="max-width:1200px; margin:0 auto; padding:76px 40px 8px;">
+      <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-bottom:26px;">
+        <div>
+          <div style="display:flex; align-items:center; gap:12px; color:var(--color-accent); font-size:12px; letter-spacing:0.14em; text-transform:uppercase; font-family:var(--font-heading); margin-bottom:12px;"><i class="ph ph-graduation-cap" style="font-size:17px;"></i>Par où commencer</div>
+          <h2 style="font-family:var(--font-heading); font-weight:500; font-size:clamp(26px,3vw,40px); letter-spacing:-0.02em; margin:0;">Le cours en six volets</h2>
+        </div>
+        <p class="prose" style="max-width:38ch; font-size:15px; line-height:1.6; margin:0; color:color-mix(in srgb, var(--color-text) 68%, transparent);">« Qu'est-ce que le réchauffement climatique&#8239;? » — de la définition aux preuves scientifiques, une série à lire dans l'ordre.</p>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px;">
+        <sc-for list="{{ volets }}" as="v" hint-placeholder-count="6">
+          <div class="volet-chip" onClick="{{ v.open }}" style="border:1px solid var(--color-divider); border-radius:var(--radius-md); padding:22px 22px 24px; background:color-mix(in srgb, var(--color-section) 60%, transparent); display:flex; flex-direction:column; gap:14px; min-height:150px;">
+            <span style="font-family:var(--font-heading); font-weight:600; font-size:34px; line-height:1; color:var(--color-accent); font-feature-settings:'tnum' 1;">{{ v.num }}</span>
+            <span class="prose" style="font-family:var(--font-heading); font-weight:500; font-size:17px; line-height:1.28; letter-spacing:-0.01em;">{{ v.title }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- Explore by theme -->
+    <section id="themes" style="max-width:1200px; margin:0 auto; padding:72px 40px 88px;">
+      <div style="display:flex; align-items:center; gap:12px; color:var(--color-accent); font-size:12px; letter-spacing:0.14em; text-transform:uppercase; font-family:var(--font-heading); margin-bottom:12px;"><i class="ph ph-squares-four" style="font-size:17px;"></i>Toutes les thématiques</div>
+      <h2 style="font-family:var(--font-heading); font-weight:500; font-size:clamp(26px,3vw,40px); letter-spacing:-0.02em; margin:0 0 30px;">Explorer par thème</h2>
+      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(232px,1fr)); gap:14px;">
+        <sc-for list="{{ themeCards }}" as="c" hint-placeholder-count="7">
+          <div class="theme-card" onClick="{{ c.open }}" style="position:relative; border:1px solid var(--color-divider); border-radius:var(--radius-md); padding:24px; background:color-mix(in srgb, var(--color-section) 46%, transparent); display:flex; flex-direction:column; gap:16px; min-height:172px;">
+            <div style="display:flex; align-items:flex-start; justify-content:space-between;">
+              <span style="display:inline-flex; align-items:center; justify-content:center; width:46px; height:46px; border-radius:11px; background:color-mix(in srgb, var(--color-accent-900) 62%, transparent); border:1px solid color-mix(in srgb, var(--color-accent) 40%, transparent); color:var(--color-accent);"><i class="ph {{ c.icon }}" style="font-size:23px;"></i></span>
+              <span style="font-family:var(--font-heading); font-weight:600; font-size:32px; line-height:1; color:color-mix(in srgb, var(--color-text) 22%, transparent); font-feature-settings:'tnum' 1;">{{ c.n }}</span>
+            </div>
+            <h3 style="font-family:var(--font-heading); font-weight:500; font-size:20px; line-height:1.18; letter-spacing:-0.01em; margin:auto 0 0;">{{ c.label }}</h3>
+            <div style="display:flex; align-items:center; gap:8px; font-family:var(--font-heading); font-size:12.5px; color:color-mix(in srgb, var(--color-text) 55%, transparent);">{{ c.count }}<i class="ph ph-arrow-right" style="font-size:14px; color:var(--color-accent); margin-left:auto;"></i></div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <sc-if value="{{ roman }}" hint-placeholder-val="{{ false }}">
+    <section style="max-width:1200px; margin:0 auto; padding:0 40px 80px;">
+      <div style="border:1px solid var(--color-divider); border-radius:var(--radius-md); padding:28px 30px; background:color-mix(in srgb, var(--color-section) 40%, transparent); display:flex; gap:26px; align-items:center; flex-wrap:wrap;">
+        <span style="display:inline-flex; width:52px; height:52px; align-items:center; justify-content:center; border-radius:13px; background:color-mix(in srgb, var(--color-accent-900) 62%, transparent); border:1px solid color-mix(in srgb, var(--color-accent) 40%, transparent); color:var(--color-accent); flex:none;"><i class="ph ph-book" style="font-size:26px;"></i></span>
+        <div style="flex:1; min-width:260px;">
+          <div style="font-family:var(--font-heading); font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--color-accent); margin-bottom:8px;">Du même auteur</div>
+          <h3 style="font-family:var(--font-heading); font-weight:500; font-size:22px; letter-spacing:-0.01em; margin:0 0 7px;">{{ roman.title }}</h3>
+          <p class="prose" style="font-size:14.5px; line-height:1.55; margin:0; color:color-mix(in srgb, var(--color-text) 72%, transparent); max-width:74ch;">{{ roman.blurb }}</p>
+        </div>
+        <button class="btn btn-secondary" onClick="{{ roman.open }}" style="flex:none;">En savoir plus</button>
+      </div>
+    </section>
+    </sc-if>
+
+    <footer style="border-top:1px solid var(--color-divider);">
+      <div style="max-width:1200px; margin:0 auto; padding:40px 40px 72px; display:flex; flex-wrap:wrap; gap:16px; align-items:baseline; justify-content:space-between;">
+        <div style="font-family:var(--font-heading); font-size:18px;">16<span style="color:var(--color-accent);">h</span>53 — <span style="color:color-mix(in srgb, var(--color-text) 58%, transparent); font-size:14px;">La fin du monde, c'est pour demain</span></div>
+        <div style="font-size:13px; color:color-mix(in srgb, var(--color-text) 52%, transparent);">Archive restituée en version originale · {{ total }} publications</div>
+      </div>
+    </footer>
+  </main>
+  </sc-if>
+
+  <!-- ═══════════ SOMMAIRE ═══════════ -->
+  <sc-if value="{{ isSommaire }}" hint-placeholder-val="{{ false }}">
+  <main style="max-width:980px; margin:0 auto; padding:44px 40px 90px;">
+    <button class="btn btn-ghost" onClick="{{ goHome }}" style="margin-bottom:30px;"><i class="ph ph-arrow-left" style="font-size:15px; margin-right:7px;"></i>Accueil</button>
+    <div style="display:flex; align-items:center; gap:14px; color:var(--color-accent); font-size:12px; letter-spacing:0.14em; text-transform:uppercase; font-family:var(--font-heading); margin-bottom:14px;"><i class="ph ph-list-numbers" style="font-size:17px;"></i>Index complet</div>
+    <h1 style="font-family:var(--font-heading); font-weight:500; font-size:clamp(32px,3.8vw,48px); letter-spacing:-0.02em; margin:0 0 12px;">Sommaire</h1>
+    <p class="prose" style="font-size:17px; line-height:1.6; margin:0 0 44px; max-width:64ch; color:color-mix(in srgb, var(--color-text) 80%, transparent);">Toutes les publications de la page, regroupées par thème et classées par date. {{ total }} articles en version originale.</p>
+
+    <sc-for list="{{ sommaire }}" as="grp" hint-placeholder-count="6">
+      <section style="margin-bottom:40px;">
+        <div style="display:flex; align-items:baseline; gap:14px; padding-bottom:12px; border-bottom:1px solid var(--color-divider); margin-bottom:6px;">
+          <span style="display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:9px; background:color-mix(in srgb, var(--color-accent-900) 60%, transparent); border:1px solid color-mix(in srgb, var(--color-accent) 38%, transparent); color:var(--color-accent); flex:none;"><i class="ph {{ grp.icon }}" style="font-size:18px;"></i></span>
+          <h2 style="font-family:var(--font-heading); font-weight:500; font-size:22px; letter-spacing:-0.01em; margin:0;">{{ grp.label }}</h2>
+          <span style="font-family:var(--font-heading); font-size:13px; color:color-mix(in srgb, var(--color-text) 52%, transparent); margin-left:auto;">{{ grp.count }}</span>
+        </div>
+        <sc-for list="{{ grp.items }}" as="a" hint-placeholder-count="4">
+          <div class="art-row" onClick="{{ a.open }}" style="display:grid; grid-template-columns:96px 1fr auto; gap:18px; align-items:baseline; padding:13px 12px; border-radius:8px;">
+            <span style="font-family:var(--font-heading); font-size:12.5px; color:var(--color-accent-300); font-feature-settings:'tnum' 1;">{{ a.date }}</span>
+            <span class="prose" style="font-size:15.5px; line-height:1.4;">{{ a.title }}</span>
+            <i class="ph ph-arrow-right" style="font-size:15px; color:var(--color-accent);"></i>
+          </div>
+        </sc-for>
+      </section>
+    </sc-for>
+  </main>
+  </sc-if>
+
+  <!-- ═══════════ THEME INDEX ═══════════ -->
+  <sc-if value="{{ isTheme }}" hint-placeholder-val="{{ false }}">
+  <main style="max-width:900px; margin:0 auto; padding:44px 40px 90px;">
+    <button class="btn btn-ghost" onClick="{{ goHome }}" style="margin-bottom:30px;"><i class="ph ph-arrow-left" style="font-size:15px; margin-right:7px;"></i>Accueil</button>
+    <div style="display:flex; align-items:center; gap:16px; margin-bottom:14px;">
+      <span style="display:inline-flex; align-items:center; justify-content:center; width:52px; height:52px; border-radius:13px; background:color-mix(in srgb, var(--color-accent-900) 62%, transparent); border:1px solid color-mix(in srgb, var(--color-accent) 40%, transparent); color:var(--color-accent);"><i class="ph {{ theme.icon }}" style="font-size:26px;"></i></span>
+      <div style="font-family:var(--font-heading); font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:color-mix(in srgb, var(--color-text) 60%, transparent);">{{ theme.count }} · {{ theme.dateRange }}</div>
+    </div>
+    <h1 style="font-family:var(--font-heading); font-weight:500; font-size:clamp(30px,3.6vw,46px); letter-spacing:-0.02em; margin:0 0 12px; max-width:22ch;">{{ theme.label }}</h1>
+    <p class="prose" style="font-size:17px; line-height:1.6; margin:0 0 36px; max-width:60ch; color:color-mix(in srgb, var(--color-text) 80%, transparent);">{{ theme.blurb }}</p>
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <sc-for list="{{ theme.articles }}" as="a" hint-placeholder-count="6">
+        <div class="art-row" onClick="{{ a.open }}" style="display:grid; grid-template-columns:1fr auto; gap:22px; align-items:center; border:1px solid var(--color-divider); border-radius:var(--radius-md); padding:20px 22px; background:color-mix(in srgb, var(--color-section) 34%, transparent);">
+          <div style="min-width:0;">
+            <div style="display:flex; align-items:center; gap:12px; margin-bottom:9px;">
+              <sc-if value="{{ a.num }}" hint-placeholder-val="{{ false }}"><span style="font-family:var(--font-heading); font-weight:600; font-size:14px; color:var(--color-accent);">{{ a.numLabel }}</span></sc-if>
+              <span class="tag tag-outline">{{ a.date }}</span>
+            </div>
+            <h3 class="prose" style="font-family:var(--font-heading); font-weight:500; font-size:19px; line-height:1.25; letter-spacing:-0.01em; margin:0 0 7px;">{{ a.title }}</h3>
+            <p class="prose" style="font-size:14px; line-height:1.5; margin:0; color:color-mix(in srgb, var(--color-text) 64%, transparent); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">{{ a.excerpt }}</p>
+          </div>
+          <i class="ph ph-arrow-right" style="font-size:18px; color:var(--color-accent);"></i>
+        </div>
+      </sc-for>
+    </div>
+  </main>
+  </sc-if>
+
+  <!-- ═══════════ ARTICLE ═══════════ -->
+  <sc-if value="{{ isArticle }}" hint-placeholder-val="{{ false }}">
+  <main style="max-width:760px; margin:0 auto; padding:44px 40px 90px;">
+    <button class="btn btn-ghost" onClick="{{ article.backOpen }}" style="margin-bottom:28px;"><i class="ph ph-arrow-left" style="font-size:15px; margin-right:7px;"></i>{{ article.backLabel }}</button>
+    <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px;">
+      <span class="tag tag-accent">{{ article.themeLabel }}</span>
+      <span class="tag tag-outline">{{ article.date }}</span>
+    </div>
+    <h1 class="prose" style="font-family:var(--font-heading); font-weight:500; font-size:clamp(27px,3.2vw,40px); line-height:1.14; letter-spacing:-0.02em; margin:0 0 30px;">{{ article.displayTitle }}</h1>
+
+    <sc-for list="{{ article.blocks }}" as="block" hint-placeholder-count="5">
+      <sc-if value="{{ block.isP }}" hint-placeholder-val="{{ true }}">
+        <p class="prose" style="margin:0 0 18px; font-size:16.5px; line-height:1.72; color:color-mix(in srgb, var(--color-text) 88%, transparent);">{{ block.v }}</p>
+      </sc-if>
+      <sc-if value="{{ block.isLink }}" hint-placeholder-val="{{ false }}">
+        <p style="margin:0 0 16px;"><a href="{{ block.href }}" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:7px; font-size:14px; color:var(--color-accent-300); text-decoration:none; word-break:break-word;" style-hover="color:var(--color-accent); text-decoration:underline;"><i class="ph ph-arrow-square-out" style="font-size:15px; flex:none;"></i>{{ block.linkText }}</a></p>
+      </sc-if>
+      <sc-if value="{{ block.isImg }}" hint-placeholder-val="{{ false }}">
+        <figure style="margin:28px 0; background:#f4f4f7; border-radius:var(--radius-md); padding:14px; box-shadow:var(--shadow-sm);">
+          <img src="{{ block.src }}" loading="lazy" style="display:block; width:100%; height:auto; border-radius:4px;">
+        </figure>
+      </sc-if>
+      <sc-if value="{{ block.isFig }}" hint-placeholder-val="{{ false }}">
+        <figure style="margin:30px 0; border:1px solid var(--color-divider); border-radius:var(--radius-md); padding:24px 26px 20px; background:radial-gradient(700px 300px at 100% 0%, color-mix(in srgb, var(--color-accent-900) 32%, transparent), transparent 62%), color-mix(in srgb, var(--color-section) 42%, transparent);">
+          <img src="{{ block.src }}" loading="lazy" style="display:block; width:100%; height:auto;">
+          <figcaption style="margin-top:14px; padding-top:12px; border-top:1px solid color-mix(in srgb, var(--color-divider) 70%, transparent); font-size:12.5px; line-height:1.5; color:color-mix(in srgb, var(--color-text) 58%, transparent);">{{ block.cap }}</figcaption>
+        </figure>
+      </sc-if>
+      <sc-if value="{{ block.isSlot }}" hint-placeholder-val="{{ false }}">
+        <figure style="margin:28px 0;">
+          <image-slot id="{{ block.slotId }}" shape="rounded" placeholder="Figure d'origine non exportée — déposez l'image ici" style="width:100%; aspect-ratio:16/9;"></image-slot>
+        </figure>
+      </sc-if>
+    </sc-for>
+
+    <sc-if value="{{ article.hasLink }}" hint-placeholder-val="{{ false }}">
+      <p style="margin:24px 0 0;"><a class="btn btn-secondary" href="{{ article.link }}" target="_blank" rel="noopener">{{ article.linkLabel }} →</a></p>
+    </sc-if>
+
+    <nav style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:52px; border-top:1px solid var(--color-divider); padding-top:26px;">
+      <sc-if value="{{ article.hasPrev }}" hint-placeholder-val="{{ false }}">
+        <div class="art-row" onClick="{{ article.prevOpen }}" style="border:1px solid var(--color-divider); border-radius:var(--radius-md); padding:16px 18px; background:color-mix(in srgb, var(--color-section) 34%, transparent);">
+          <div style="font-family:var(--font-heading); font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:color-mix(in srgb, var(--color-text) 55%, transparent); margin-bottom:6px;"><i class="ph ph-arrow-left"></i> Précédent</div>
+          <div class="prose" style="font-family:var(--font-heading); font-size:15px; line-height:1.3;">{{ article.prevTitle }}</div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ article.hasNext }}" hint-placeholder-val="{{ false }}">
+        <div class="art-row" onClick="{{ article.nextOpen }}" style="grid-column:2; text-align:right; border:1px solid var(--color-divider); border-radius:var(--radius-md); padding:16px 18px; background:color-mix(in srgb, var(--color-section) 34%, transparent);">
+          <div style="font-family:var(--font-heading); font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:color-mix(in srgb, var(--color-text) 55%, transparent); margin-bottom:6px;">Suivant <i class="ph ph-arrow-right"></i></div>
+          <div class="prose" style="font-family:var(--font-heading); font-size:15px; line-height:1.3;">{{ article.nextTitle }}</div>
+        </div>
+      </sc-if>
+    </nav>
+  </main>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    posts: (typeof window !== "undefined" && window.POSTS) ? window.POSTS : null,
+    view: "home", cat: null, id: null
+  };
+
+  componentDidMount() {
+    if (!this.state.posts) {
+      let tries = 0;
+      const t = setInterval(() => {
+        if (typeof window !== "undefined" && window.POSTS) { this.setState({ posts: window.POSTS }); clearInterval(t); }
+        else if (++tries > 80) clearInterval(t);
+      }, 40);
+    }
+    this._typeset();
+  }
+  componentDidUpdate() { this._typeset(); }
+
+  _typeset() {
+    const run = (n) => {
+      if (typeof window !== "undefined" && window.renderMathInElement) {
+        try {
+          window.renderMathInElement(document.body, {
+            delimiters: [ { left: "\\[", right: "\\]", display: true }, { left: "\\(", right: "\\)", display: false } ],
+            throwOnError: false
+          });
+        } catch (e) {}
+      } else if (n < 60) setTimeout(() => run(n + 1), 80);
+    };
+    setTimeout(() => run(0), 60);
+  }
+
+  _nav(view, cat, id) { this.setState({ view, cat: cat || null, id: (id != null ? id : null) }); if (typeof window !== "undefined") window.scrollTo(0, 0); }
+
+  _meta() {
+    return {
+      serie:    { label: "Le dossier climat, en six volets", short: "Dossier", icon: "ph-graduation-cap", blurb: "Le cours de vulgarisation en six volets, à lire dans l'ordre : du « qu'est-ce que le réchauffement climatique ? » jusqu'aux preuves scientifiques." },
+      milan:    { label: "Les cycles de Milankovitch", short: "Milankovitch", icon: "ph-planet", blurb: "Excentricité, obliquité, précession : ce que les cycles orbitaux expliquent des glaciations — et ce qu'ils n'expliquent pas du réchauffement actuel." },
+      climat:   { label: "Comprendre le climat & l'énergie", short: "Climat", icon: "ph-thermometer-hot", blurb: "La physique du climat pas à pas : effet de serre, gaz à effet de serre, énergie, combustion, budget carbone et scénarios du GIEC." },
+      transition:{ label: "Les limites de la transition", short: "Transition", icon: "ph-mountains", blurb: "Sortir des fossiles déplace la dépendance vers les métaux : cuivre, terres rares, volumes de roche, géopolitique des minerais critiques. La face cachée de la transition énergétique." },
+      donnees:  { label: "Les chiffres clés & infographies", short: "Chiffres", icon: "ph-chart-line", blurb: "Les données du réchauffement : émissions, concentrations, cartes et graphiques du 6ᵉ rapport du GIEC." },
+      giec:     { label: "GIEC, COP & actualité", short: "Actualité", icon: "ph-newspaper", blurb: "Les rapports du GIEC, les COP et l'actualité climatique commentés au fil de leur parution." },
+      questions:{ label: "Les questions des lecteurs", short: "Questions", icon: "ph-chats-circle", blurb: "Les questions posées par les lecteurs, et leurs réponses détaillées — physique, chimie, importations…" },
+      roman:    { label: "Le 7ᵉ Initié", short: "Roman", icon: "ph-book", blurb: "Le roman de l'auteur : un thriller ésotérique. Une parenthèse hors du climat." }
+    };
+  }
+
+  _order() { return ["serie", "milan", "climat", "transition", "donnees", "giec", "questions"]; }
+
+  _list(cat) {
+    let l = (this.state.posts || []).filter(p => p.cat === cat);
+    if (cat === "serie") l = [...l].sort((a, b) => (a.order || 0) - (b.order || 0));
+    return l;
+  }
+
+  _stripTex(s) {
+    return (s || "")
+      .replace(/\\\[|\\\]|\\\(|\\\)/g, "")
+      .replace(/\\(mathrm|tfrac|times|longrightarrow|circ|nu|,)/g, " ")
+      .replace(/[{}_^]/g, "").replace(/\s+/g, " ").trim();
+  }
+
+  _excerpt(p) {
+    const b = (p.blocks || []).find(x => x.t === "p" && x.v);
+    let s = this._stripTex(b ? b.v : "");
+    if (s.length > 155) s = s.slice(0, 155).replace(/\s+\S*$/, "") + "…";
+    return s;
+  }
+
+  _title(p) { return (p.title && p.title.trim()) ? p.title.trim() : "Infographie"; }
+
+  _prep(p) {
+    const link = p.link || "";
+    let linkLabel = "Ouvrir le lien";
+    if (/amzn|amazon/.test(link)) linkLabel = "Découvrir le livre";
+    else if (/reporterre/.test(link)) linkLabel = "Lire l'article source";
+    else if (/youtu/.test(link)) linkLabel = "Voir la vidéo";
+    return {
+      id: p.id, date: p.date, link, hasLink: !!link, linkLabel,
+      displayTitle: this._title(p),
+      blocks: (p.blocks || []).map((b, bi) => {
+        const v = b.v || "";
+        const isUrl = b.t === "p" && /^https?:\/\/\S+$/.test(v.trim());
+        const isFb = isUrl && /facebook\.com/i.test(v);
+        const isLink = isUrl && !isFb;
+        let linkText = "";
+        if (isLink) {
+          linkText = v.trim().replace(/^https?:\/\//, "").replace(/\/+$/, "");
+          if (linkText.length > 60) linkText = linkText.slice(0, 60) + "…";
+        }
+        return {
+          isP: b.t === "p" && !isUrl, isImg: b.t === "img", isSlot: b.t === "slot", isFig: b.t === "fig", isLink,
+          v, src: b.src || "", cap: b.cap || "", href: isLink ? v.trim() : "", linkText,
+          slotId: "slot-" + p.id + "-" + bi
+        };
+      })
+    };
+  }
+
+  renderVals() {
+    const meta = this._meta();
+    const order = this._order();
+    const goHome = () => this._nav("home");
+
+    const navThemes = order.map(k => ({ short: meta[k].short, open: () => this._nav("theme", k) }));
+
+    // HOME data
+    const themeCards = order.map(k => {
+      const l = this._list(k), n = l.length;
+      const dr = n ? (l[0].date === l[n - 1].date ? l[0].date : l[0].date + " → " + l[n - 1].date) : "";
+      return { cat: k, label: meta[k].label, short: meta[k].short, icon: meta[k].icon, blurb: meta[k].blurb,
+        count: n + (n > 1 ? " articles" : " article"), dateRange: dr, open: () => this._nav("theme", k) };
+    }).filter(c => this._list(c.cat).length).map((c, i) => Object.assign(c, { n: String(i + 1).padStart(2, "0") }));
+
+    const volets = this._list("serie").map((p, i) => ({
+      num: String(i + 1), title: this._title(p).replace(/^\d+\.\s*/, ""), open: () => this._nav("article", "serie", p.id)
+    }));
+
+    const romanPost = (this.state.posts || []).find(p => p.cat === "roman");
+    const roman = romanPost ? { title: meta.roman.label, blurb: "Un roman thriller ésotérique. " + this._excerpt(romanPost), open: () => this._nav("article", "roman", romanPost.id) } : null;
+
+    // SOMMAIRE — index complet par thème, classé par date
+    const sommOrder = [...order, "roman"];
+    const sommaire = sommOrder.map(k => {
+      let l = this._list(k);
+      if (k === "serie") l = [...l].sort((a, b) => (a.order || 0) - (b.order || 0));
+      else l = [...l].sort((a, b) => (a.ts || 0) - (b.ts || 0));
+      const n = l.length;
+      return {
+        cat: k, label: meta[k].label, icon: meta[k].icon,
+        count: n + (n > 1 ? " articles" : " article"),
+        items: l.map((p, i) => ({
+          date: p.date, title: (k === "serie" ? "" : "") + this._title(p),
+          open: () => this._nav("article", k, p.id)
+        }))
+      };
+    }).filter(g => g.items.length);
+
+    // THEME data
+    let theme = null;
+    if (this.state.view === "theme" && this.state.cat) {
+      const k = this.state.cat, l = this._list(k), n = l.length;
+      const dr = n ? (l[0].date === l[n - 1].date ? l[0].date : l[0].date + " → " + l[n - 1].date) : "";
+      theme = {
+        label: meta[k].label, blurb: meta[k].blurb, icon: meta[k].icon,
+        count: n + (n > 1 ? " articles" : " article"), dateRange: dr,
+        articles: l.map((p, i) => ({
+          id: p.id, date: p.date, title: this._title(p), excerpt: this._excerpt(p),
+          num: k === "serie", numLabel: "Volet " + (i + 1),
+          open: () => this._nav("article", k, p.id)
+        }))
+      };
+    }
+
+    // ARTICLE data
+    let article = null;
+    if (this.state.view === "article" && this.state.cat != null && this.state.id != null) {
+      const k = this.state.cat, l = this._list(k);
+      const idx = l.findIndex(p => p.id === this.state.id);
+      if (idx >= 0) {
+        const p = l[idx];
+        article = this._prep(p);
+        article.themeLabel = meta[k].short;
+        const toHome = (k === "roman");
+        article.backLabel = toHome ? "Accueil" : meta[k].short;
+        article.backOpen = () => toHome ? this._nav("home") : this._nav("theme", k);
+        const prev = l[idx - 1], next = l[idx + 1];
+        article.hasPrev = !!prev; article.hasNext = !!next;
+        if (prev) { article.prevTitle = this._title(prev); article.prevOpen = () => this._nav("article", k, prev.id); }
+        if (next) { article.nextTitle = this._title(next); article.nextOpen = () => this._nav("article", k, next.id); }
+      }
+    }
+
+    return {
+      total: (this.state.posts || []).length,
+      isHome: this.state.view === "home",
+      isTheme: this.state.view === "theme" && !!theme,
+      isArticle: this.state.view === "article" && !!article,
+      isSommaire: this.state.view === "sommaire",
+      goHome,
+      openSommaire: () => this._nav("sommaire"),
+      openDossier: () => this._nav("theme", "serie"),
+      scrollThemes: () => { if (typeof document !== "undefined") { const e = document.getElementById("themes"); if (e) window.scrollTo({ top: e.getBoundingClientRect().top + window.pageYOffset - 70, behavior: "smooth" }); } },
+      navThemes, themeCards, volets, roman, theme, article, sommaire
+    };
+  }
+}
+</script>
+</body>
+</html>

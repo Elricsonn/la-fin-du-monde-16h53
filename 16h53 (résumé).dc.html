@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/nocturne-2f0d831e-e030-4315-b516-dd766d15687f/styles.css">
+<script src="_ds/nocturne-2f0d831e-e030-4315-b516-dd766d15687f/_ds_bundle.js"></script>
+<script src="./image-slot.js"></script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin:0; background:#0f111c; }
+  a.navlink { color: color-mix(in srgb, var(--color-text) 78%, transparent); text-decoration:none; font-size:14px; font-family:var(--font-heading); cursor:pointer; }
+  a.navlink:hover { color: var(--color-accent); }
+  .serie-card { cursor:pointer; transition: box-shadow .15s ease, transform .15s ease; }
+  .serie-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+  .lead { text-wrap:pretty; }
+</style>
+</helmet>
+
+<div style="min-height:100vh; color:var(--color-text); font-family:var(--font-body); background:radial-gradient(1200px 760px at 84% -180px, color-mix(in srgb, var(--color-accent-900) 72%, transparent), transparent 60%), radial-gradient(1100px 820px at -12% 108%, color-mix(in srgb, black 34%, transparent), transparent 55%), var(--color-bg);">
+
+  <nav style="position:sticky; top:0; z-index:50; display:flex; align-items:center; gap:28px; padding:16px 40px; background:color-mix(in srgb, #0f111c 82%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--color-divider);">
+    <a class="navlink" onClick="{{ goAccueil }}" style="font-size:19px; font-weight:500; color:var(--color-text); margin-right:auto;">16<span style="color:var(--color-accent);">h</span>53</a>
+    <a class="navlink" onClick="{{ goAccueil }}">Accueil</a>
+    <a class="navlink" onClick="{{ goSerie }}">La série</a>
+    <a class="navlink" onClick="{{ goMilan }}">Milankovitch</a>
+    <a class="navlink" onClick="{{ goApropos }}">À propos</a>
+    <a class="btn btn-primary" onClick="{{ goContact }}" style="cursor:pointer;">Nous suivre</a>
+  </nav>
+
+  <main>
+
+    <!-- ═══════════════ ACCUEIL ═══════════════ -->
+    <sc-if value="{{ isAccueil }}" hint-placeholder-val="{{ true }}">
+    <section>
+      <div style="max-width:1160px; margin:0 auto; padding:72px 40px 40px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,460px); gap:64px; align-items:center;">
+        <div>
+          <div style="display:flex; align-items:center; gap:16px; color:var(--color-accent); font-size:13px; letter-spacing:0.06em; text-transform:uppercase; font-family:var(--font-heading); margin-bottom:28px;">
+            <span style="width:44px; height:1px; background:var(--color-accent);"></span>Réchauffement climatique — page didactique
+          </div>
+          <h1 style="font-family:var(--font-heading); font-weight:500; font-size:clamp(44px,5.6vw,74px); line-height:1.05; letter-spacing:-0.02em; margin:0 0 0 -0.04em;">La fin du monde,<br>c'est pour 16&#8239;h&#8239;53.</h1>
+          <p class="lead" style="max-width:52ch; font-size:18px; line-height:1.65; margin:28px 0 0; color:color-mix(in srgb, var(--color-text) 88%, transparent);">Le réchauffement climatique n'est plus un fantasme. J'explique ici, simplement, quels sont les mécanismes en jeu — et je vous propose de réfléchir ensemble aux solutions que nous pouvons apporter.</p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:32px;">
+            <a class="btn btn-primary" onClick="{{ goSerie }}" style="cursor:pointer;">Découvrir la série</a>
+            <a class="btn btn-ghost" onClick="{{ goApropos }}" style="cursor:pointer;">Pourquoi « 16 h 53 » ? →</a>
+          </div>
+        </div>
+        <figure class="lighten" style="margin:0; aspect-ratio:1/1;">
+          <image-slot id="heroHome" shape="rect" src="assets/terre-en-feu.jpg" fit="cover" placeholder="Photo de héros" style="width:100%; height:100%;"></image-slot>
+        </figure>
+      </div>
+
+      <!-- chiffres clés -->
+      <div style="margin-top:40px; background:radial-gradient(900px 420px at 85% -40%, color-mix(in srgb, var(--color-section-glow) 70%, transparent), transparent 64%), var(--color-section);">
+        <div style="max-width:1160px; margin:0 auto; padding:52px 40px;">
+          <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:28px;">
+            <div><p style="font-family:var(--font-heading); font-weight:500; font-size:clamp(34px,3.6vw,48px); line-height:1.1; margin:0; font-feature-settings:'tnum' 1;">+1,1&#8239;°C</p><p style="font-size:13px; letter-spacing:0.05em; text-transform:uppercase; margin:12px 0 0; color:color-mix(in srgb, var(--color-text) 66%, transparent);">réchauffement depuis 1850-1900</p></div>
+            <div><p style="font-family:var(--font-heading); font-weight:500; font-size:clamp(34px,3.6vw,48px); line-height:1.1; margin:0; font-feature-settings:'tnum' 1;">415&#8239;ppm</p><p style="font-size:13px; letter-spacing:0.05em; text-transform:uppercase; margin:12px 0 0; color:color-mix(in srgb, var(--color-text) 66%, transparent);">de CO₂ dans l'air, contre 280 en 1750</p></div>
+            <div><p style="font-family:var(--font-heading); font-weight:500; font-size:clamp(34px,3.6vw,48px); line-height:1.1; margin:0; font-feature-settings:'tnum' 1;">59,1&#8239;Gt</p><p style="font-size:13px; letter-spacing:0.05em; text-transform:uppercase; margin:12px 0 0; color:color-mix(in srgb, var(--color-text) 66%, transparent);">d'eqCO₂ émis en 2019</p></div>
+            <div><p style="font-family:var(--font-heading); font-weight:500; font-size:clamp(34px,3.6vw,48px); line-height:1.1; margin:0; font-feature-settings:'tnum' 1;">800&#8239;000</p><p style="font-size:13px; letter-spacing:0.05em; text-transform:uppercase; margin:12px 0 0; color:color-mix(in srgb, var(--color-text) 66%, transparent);">ans de climat reconstitués</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- série preview -->
+      <div style="max-width:1160px; margin:0 auto; padding:72px 40px 40px;">
+        <div style="display:flex; align-items:center; gap:16px; color:var(--color-accent); font-size:13px; letter-spacing:0.06em; text-transform:uppercase; font-family:var(--font-heading); margin-bottom:18px;">
+          <span style="width:44px; height:1px; background:var(--color-accent);"></span>La série, en six volets
+        </div>
+        <h2 style="font-family:var(--font-heading); font-weight:500; font-size:clamp(28px,3vw,40px); letter-spacing:-0.015em; margin:0 0 8px; max-width:22ch;">Qu'est-ce que le réchauffement climatique ?</h2>
+        <p class="lead" style="max-width:58ch; font-size:16px; line-height:1.65; margin:0 0 32px; color:color-mix(in srgb, var(--color-text) 76%, transparent);">Du mécanisme de base jusqu'aux responsabilités : le réchauffement expliqué pas à pas, sans jargon et sans catastrophisme.</p>
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px;">
+          <div class="card serie-card elev-sm" onClick="{{ goV1 }}"><span class="card-kicker">Volet 01</span><h3 class="card-title" style="font-size:18px;">Qu'est-ce que le réchauffement climatique ?</h3><p class="card-body" style="font-size:13px;">+1,1 °C en un siècle et demi : pourquoi ce « peu » change tout.</p><span style="font-size:13px; color:var(--color-accent); font-family:var(--font-heading);">Lire →</span></div>
+          <div class="card serie-card elev-sm" onClick="{{ goV2 }}"><span class="card-kicker">Volet 02</span><h3 class="card-title" style="font-size:18px;">La cause : l'effet de serre additionnel</h3><p class="card-body" style="font-size:13px;">Sans les GES il ferait −18 °C ; avec notre « bonus », tout s'emballe.</p><span style="font-size:13px; color:var(--color-accent); font-family:var(--font-heading);">Lire →</span></div>
+          <div class="card serie-card elev-sm" onClick="{{ goV3 }}"><span class="card-kicker">Volet 03</span><h3 class="card-title" style="font-size:18px;">Pourquoi est-ce grave ?</h3><p class="card-body" style="font-size:13px;">Montée des eaux, canicules, migrations : la première espèce en péril, c'est la nôtre.</p><span style="font-size:13px; color:var(--color-accent); font-family:var(--font-heading);">Lire →</span></div>
+          <div class="card serie-card elev-sm" onClick="{{ goV4 }}"><span class="card-kicker">Volet 04</span><h3 class="card-title" style="font-size:18px;">Les gaz à effet de serre d'origine humaine</h3><p class="card-body" style="font-size:13px;">CO₂, méthane, protoxyde d'azote, gaz fluorés : qui fait quoi.</p><span style="font-size:13px; color:var(--color-accent); font-family:var(--font-heading);">Lire →</span></div>
+          <div class="card serie-card elev-sm" onClick="{{ goV5 }}"><span class="card-kicker">Volet 05</span><h3 class="card-title" style="font-size:18px;">Qui sont les grands émetteurs de CO₂ ?</h3><p class="card-body" style="font-size:13px;">Par pays, par habitant, par secteur, par niveau de richesse.</p><span style="font-size:13px; color:var(--color-accent); font-family:var(--font-heading);">Lire →</span></div>
+          <div class="card serie-card elev-sm" onClick="{{ goV6 }}"><span class="card-kicker">Volet 06</span><h3 class="card-title" style="font-size:18px;">Comment la science l'a-t-elle établi ?</h3><p class="card-body" style="font-size:13px;">Carottes de glace, foraminifères, modèles : la preuve, pas l'opinion.</p><span style="font-size:13px; color:var(--color-accent); font-family:var(--font-heading);">Lire →</span></div>
+        </div>
+      </div>
+
+      <!-- milankovitch teaser -->
+      <div style="max-width:1160px; margin:0 auto; padding:24px 40px 88px;">
+        <div class="serie-card" onClick="{{ goMilan }}" style="border:1px solid var(--color-divider); border-radius:var(--radius-lg); padding:32px 36px; display:flex; align-items:center; justify-content:space-between; gap:24px; cursor:pointer;">
+          <div>
+            <span class="tag tag-outline" style="margin-bottom:12px;">Aller plus loin</span>
+            <h3 style="font-family:var(--font-heading); font-weight:500; font-size:24px; letter-spacing:-0.01em; margin:12px 0 6px;">« La Terre a toujours connu des cycles… »</h3>
+            <p class="lead" style="max-width:64ch; font-size:15px; line-height:1.6; margin:0; color:color-mix(in srgb, var(--color-text) 76%, transparent);">Réponse à l'argument climato-sceptique le plus courant : les cycles de Milankovitch, et pourquoi ils n'expliquent pas le réchauffement actuel.</p>
+          </div>
+          <span style="font-family:var(--font-heading); color:var(--color-accent); font-size:15px; white-space:nowrap;">Lire l'essai →</span>
+        </div>
+      </div>
+    </section>
+    </sc-if>
+
+    <!-- ═══════════════ LA SÉRIE (hub) ═══════════════ -->
+    <sc-if value="{{ isSerie }}" hint-placeholder-val="{{ false }}">
+    <section>
+      <div style="max-width:1160px; margin:0 auto; padding:64px 40px 88px;">
+        <div style="display:flex; align-items:center; gap:16px; color:var(--color-accent); font-size:13px; letter-spacing:0.06em; text-transform:uppercase; font-family:var(--font-heading); margin-bottom:18px;">
+          <span style="width:44px; height:1px; background:var(--color-accent);"></span>La série
+        </div>
+        <h1 style="font-family:var(--font-heading); font-weight:500; font-size:clamp(34px,4vw,54px); letter-spacing:-0.02em; margin:0 0 12px; max-width:20ch;">Qu'est-ce que le réchauffement climatique ?</h1>
+        <p class="lead" style="max-width:60ch; font-size:17px; line-height:1.65; margin:0 0 44px; color:color-mix(in srgb, var(--color-text) 82%, transparent);">Six volets pour comprendre, dans l'ordre : le phénomène, sa cause, ses conséquences, les gaz responsables, les émetteurs, et comment la science le sait.</p>
+        <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:16px;">
+          <div class="card serie-card elev-sm" onClick="{{ goV1 }}" style="padding:24px;"><span class="card-kicker">Volet 01</span><h3 class="card-title" style="font-size:20px;">Qu'est-ce que le réchauffement climatique ?</h3><p class="card-body" style="font-size:14px;">+1,1 °C en un siècle et demi : pourquoi ce « peu » change tout.</p><span style="font-size:13px; color:var(--color-accent); font-family:var(--font-heading);">Lire →</span></div>
+          <div class="card serie-card elev-sm" onClick="{{ goV2 }}" style="padding:24px;"><span class="card-kicker">Volet 02</span><h3 class="card-title" style="font-size:20px;">La cause : l'effet de serre additionnel</h3><p class="card-body" style="font-size:14px;">Sans les GES il ferait −18 °C ; avec notre « bonus », tout s'emballe.</p><span style="font-size:13px; color:var(--color-accent); font-family:var(--font-heading);">Lire →</span></div>
+          <div class="card serie-card elev-sm" onClick="{{ goV3 }}" style="padding:24px;"><span class="card-kicker">Volet 03</span><h3 class="card-title" style="font-size:20px;">Pourquoi est-ce grave ?</h3><p class="card-body" style="font-size:14px;">Montée des eaux, canicules, migrations : la première espèce en péril, c'est la nôtre.</p><span style="font-size:13px; color:var(--color-accent); font-family:var(--font-heading);">Lire →</span></div>
+          <div class="card serie-card elev-sm" onClick="{{ goV4 }}" style="padding:24px;"><span class="card-kicker">Volet 04</span><h3 class="card-title" style="font-size:20px;">Les gaz à effet de serre d'origine humaine</h3><p class="card-body" style="font-size:14px;">CO₂, méthane, protoxyde d'azote, gaz fluorés : qui fait quoi.</p><span style="font-size:13px; color:var(--color-accent); font-family:var(--font-heading);">Lire →</span></div>
+          <div class="card serie-card elev-sm" onClick="{{ goV5 }}" style="padding:24px;"><span class="card-kicker">Volet 05</span><h3 class="card-title" style="font-size:20px;">Qui sont les grands émetteurs de CO₂ ?</h3><p class="card-body" style="font-size:14px;">Par pays, par habitant, par secteur, par niveau de richesse.</p><span style="font-size:13px; color:var(--color-accent); font-family:var(--font-heading);">Lire →</span></div>
+          <div class="card serie-card elev-sm" onClick="{{ goV6 }}" style="padding:24px;"><span class="card-kicker">Volet 06</span><h3 class="card-title" style="font-size:20px;">Comment la science l'a-t-elle établi ?</h3><p class="card-body" style="font-size:14px;">Carottes de glace, foraminifères, modèles : la preuve, pas l'opinion.</p><span style="font-size:13px; color:var(--color-accent); font-family:var(--font-heading);">Lire →</span></div>
+        </div>
+      </div>
+    </section>
+    </sc-if>
+
+    <!-- ═══════════════ VOLET 1 ═══════════════ -->
+    <sc-if value="{{ isV1 }}" hint-placeholder-val="{{ false }}">
+    <section>
+      <article style="max-width:720px; margin:0 auto; padding:56px 40px 88px;">
+        <a class="navlink" onClick="{{ goSerie }}" style="color:var(--color-accent);">← La série</a>
+        <div style="display:flex; align-items:center; gap:16px; color:var(--color-accent); font-size:13px; letter-spacing:0.06em; text-transform:uppercase; font-family:var(--font-heading); margin:28px 0 18px;"><span style="width:44px; height:1px; background:var(--color-accent);"></span>Volet 01</div>
+        <h1 style="font-family:var(--font-heading); font-weight:500; font-size:clamp(30px,3.6vw,46px); line-height:1.1; letter-spacing:-0.02em; margin:0 0 24px;">Qu'est-ce que le réchauffement climatique ?</h1>
+        <p class="lead" style="font-size:19px; line-height:1.6; color:color-mix(in srgb, var(--color-text) 90%, transparent); margin:0 0 28px;">Le réchauffement climatique est un phénomène causé par les gaz à effet de serre émis par les humains. Il se traduit par une augmentation très rapide de la température moyenne de l'atmosphère depuis les années 1850.</p>
+        <p class="lead" style="font-size:17px; line-height:1.75; margin:0 0 22px; color:color-mix(in srgb, var(--color-text) 82%, transparent);">Aujourd'hui, on peut affirmer avec certitude que la décennie 2011-2020 est plus chaude de 1,1 °C que le demi-siècle 1850-1900. Si peu, pourrait-on dire ? Il ne faut pas se faire avoir par ce « peu ». Les spécialistes de l'histoire du climat savent que la Terre ne s'est jamais autant réchauffée en aussi peu de temps. Et il faut bien comprendre ce que représente cette moyenne mondiale : à l'échelle des temps géologiques, entre une période froide dite glaciaire et une période plus chaude interglaciaire, il n'y a que 4 °C de différence en moyenne.</p>
+        <figure style="margin:36px 0; border:1px solid var(--color-divider); border-radius:var(--radius-md); overflow:hidden; background:#fff;">
+          <image-slot id="v1fig" shape="rect" fit="contain" placeholder="Courbe « crosse de hockey » — température depuis 2000 ans" style="width:100%; height:360px;"></image-slot>
+        </figure>
+        <p class="lead" style="font-size:17px; line-height:1.75; margin:0 0 22px; color:color-mix(in srgb, var(--color-text) 82%, transparent);">Parler de réchauffement climatique a le mérite de la simplicité. Néanmoins, les effets ne se limitent pas à une simple hausse des températures : ils concernent aussi la modification du régime des pluies ou encore la fréquence et l'intensité d'événements extrêmes (vagues de chaleur, inondations, feux de forêt, ouragans, etc.), avec leur cortège d'effets graves sur la nature et sur les humains. Pour cette raison, le Groupe d'experts intergouvernemental sur l'évolution du climat (Giec) préfère employer l'expression « changement climatique ».</p>
+        <p class="lead" style="font-size:17px; line-height:1.75; margin:0 0 32px; color:color-mix(in srgb, var(--color-text) 82%, transparent);">Ces changements sont généralisés, observables du sommet de l'atmosphère jusqu'au fond des océans, et des régions tropicales aux régions polaires. Ils s'intensifient et n'épargnent aucune région du monde.</p>
+        <p style="font-size:13px; color:color-mix(in srgb, var(--color-text) 55%, transparent); margin:0 0 40px;">Source : Reporterre, « Qu'est-ce que le réchauffement climatique ? », 07/05/2022 — d'après le Giec.</p>
+        <div style="display:flex; justify-content:space-between; border-top:1px solid var(--color-divider); padding-top:20px;">
+          <span></span>
+          <a class="navlink" onClick="{{ goV2 }}" style="color:var(--color-accent);">Volet 02 : la cause →</a>
+        </div>
+      </article>
+    </section>
+    </sc-if>
+
+    <!-- ═══════════════ VOLET 2 ═══════════════ -->
+    <sc-if value="{{ isV2 }}" hint-placeholder-val="{{ false }}">
+    <section>
+      <article style="max-width:720px; margin:0 auto; padding:56px 40px 88px;">
+        <a class="navlink" onClick="{{ goSerie }}" style="color:var(--color-accent);">← La série</a>
+        <div style="display:flex; align-items:center; gap:16px; color:var(--color-accent); font-size:13px; letter-spacing:0.06em; text-transform:uppercase; font-family:var(--font-heading); margin:28px 0 18px;"><span style="width:44px; height:1px; background:var(--color-accent);"></span>Volet 02</div>
+        <h1 style="font-family:var(--font-heading); font-weight:500; font-size:clamp(30px,3.6vw,46px); line-height:1.1; letter-spacing:-0.02em; margin:0 0 24px;">La cause : l'effet de serre additionnel</h1>
+        <p class="lead" style="font-size:17px; line-height:1.75; margin:0 0 22px; color:color-mix(in srgb, var(--color-text) 82%, transparent);">La Terre reçoit le rayonnement du Soleil à raison de 340 watts/m² au sommet de la haute atmosphère (c'est une moyenne, car l'équateur est davantage ensoleillé que les pôles). Environ 30 % de cette énergie est réfléchie par les nuages, la glace des calottes polaires, les banquises et les glaciers. Si nous vivions sur un astre sans atmosphère, le reste serait absorbé par la surface terrestre et entièrement réémis sous forme de rayonnement infrarouge vers l'espace.</p>
+        <p class="lead" style="font-size:17px; line-height:1.75; margin:0 0 22px; color:color-mix(in srgb, var(--color-text) 82%, transparent);">Heureusement, la Terre possède une atmosphère, qui contient des gaz comme la vapeur d'eau ou le dioxyde de carbone (CO₂), à l'origine d'un « effet de serre » naturel. Le phénomène est analogue à celui d'une serre de jardinier (… et de la voiture d'un automobiliste imprudent) : à travers ses vitres, elle laisse passer la lumière solaire dans un sens, mais retient l'air chauffé dans l'autre. Grâce à ces gaz dits « à effet de serre » (GES), la température moyenne sur Terre est de +15 °C ; sans eux, elle serait de… −18 °C ! Leur rôle a donc été bénéfique dans l'apparition et l'essor de la vie.</p>
+        <figure style="margin:36px 0; border:1px solid var(--color-divider); border-radius:var(--radius-md); overflow:hidden; background:#fff;">
+          <image-slot id="v2fig" shape="rect" fit="contain" placeholder="Schéma de l'effet de serre" style="width:100%; height:360px;"></image-slot>
+        </figure>
+        <blockquote style="font-family:var(--font-heading); font-weight:500; font-size:24px; line-height:1.4; letter-spacing:-0.01em; margin:32px 0; color:var(--color-text); border-left:2px solid var(--color-accent); padding-left:24px;">« Sans équivoque, l'influence humaine a réchauffé l'atmosphère, les océans et les terres. »<span style="display:block; font-size:14px; font-weight:400; margin-top:12px; color:color-mix(in srgb, var(--color-text) 60%, transparent);">— Giec, rapport d'août 2021</span></blockquote>
+        <p class="lead" style="font-size:17px; line-height:1.75; margin:0 0 32px; color:color-mix(in srgb, var(--color-text) 82%, transparent);">Depuis la révolution industrielle, l'humanité ajoute ses propres émissions à celles de la nature. Ce « bonus » a tout changé. Cet effet de serre additionnel est la seule cause du réchauffement climatique. Il s'explique par la croissance économique et démographique, s'accélère fortement à partir de 1950, et est surtout lié à l'emploi des combustibles fossiles — charbon, pétrole et gaz naturel — générateurs de CO₂.</p>
+        <p style="font-size:13px; color:color-mix(in srgb, var(--color-text) 55%, transparent); margin:0 0 40px;">Source : Reporterre, 07/05/2022 — d'après le Giec.</p>
+        <div style="display:flex; justify-content:space-between; border-top:1px solid var(--color-divider); padding-top:20px;">
+          <a class="navlink" onClick="{{ goV1 }}" style="color:var(--color-accent);">← Volet 01</a>
+          <a class="navlink" onClick="{{ goV3 }}" style="color:var(--color-accent);">Volet 03 : pourquoi est-ce grave ? →</a>
+        </div>
+      </article>
+    </section>
+    </sc-if>
+
+    <!-- ═══════════════ VOLET 3 ═══════════════ -->
+    <sc-if value="{{ isV3 }}" hint-placeholder-val="{{ false }}">
+    <section>
+      <article style="max-width:720px; margin:0 auto; padding:56px 40px 88px;">
+        <a class="navlink" onClick="{{ goSerie }}" style="color:var(--color-accent);">← La série</a>
+        <div style="display:flex; align-items:center; gap:16px; color:var(--color-accent); font-size:13px; letter-spacing:0.06em; text-transform:uppercase; font-family:var(--font-heading); margin:28px 0 18px;"><span style="width:44px; height:1px; background:var(--color-accent);"></span>Volet 03</div>
+        <h1 style="font-family:var(--font-heading); font-weight:500; font-size:clamp(30px,3.6vw,46px); line-height:1.1; letter-spacing:-0.02em; margin:0 0 24px;">Pourquoi est-ce grave ?</h1>
+        <p class="lead" style="font-size:19px; line-height:1.6; color:color-mix(in srgb, var(--color-text) 90%, transparent); margin:0 0 28px;">Le réchauffement climatique menace les équilibres de la planète. Mais, comme l'a rappelé le Giec en mars 2022, la première espèce en péril est la nôtre : de 3,3 à 3,6 milliards d'humains sont vulnérables.</p>
+        <p class="lead" style="font-size:17px; line-height:1.75; margin:0 0 22px; color:color-mix(in srgb, var(--color-text) 82%, transparent);">La température croissante des océans et leur acidification (une partie du CO₂ se dissout dans l'eau de mer) conduisent à la mort des récifs de coraux tropicaux — qui offrent pourtant à la fois une ressource en poissons et une protection du littoral. L'augmentation de la température des océans dilate leurs eaux, ce qui, combiné à la fonte des glaciers et des calottes, cause une montée des eaux inquiétante pour les îles et les deltas très peuplés comme le Bangladesh.</p>
+        <p class="lead" style="font-size:17px; line-height:1.75; margin:0 0 22px; color:color-mix(in srgb, var(--color-text) 82%, transparent);">Ailleurs, la hausse des températures et de l'humidité rendra certaines régions inhabitables, avec des risques de migrations, voire de guerres : en 2050, il pourrait y avoir entre 150 et 300 millions de migrants environnementaux. Les rendements agricoles vont chuter ; les forêts, fragilisées par les sécheresses, sont davantage exposées aux mégafeux — d'autant plus grave qu'elles sont un puits de carbone.</p>
+        <p class="lead" style="font-size:17px; line-height:1.75; margin:0 0 32px; color:color-mix(in srgb, var(--color-text) 82%, transparent);">Les effets sur la santé humaine sont déjà visibles : les canicules accroissent la mortalité parmi les plus fragiles, et le changement climatique étend les zones favorables aux moustiques vecteurs de maladies (paludisme, dengue, Zika, chikungunya).</p>
+        <figure style="margin:0 0 36px; border:1px solid var(--color-divider); border-radius:var(--radius-md); overflow:hidden; background:#fff;">
+          <image-slot id="v3fig" shape="rect" fit="contain" placeholder="Élévation du niveau des océans, 1900-2019" style="width:100%; height:360px;"></image-slot>
+        </figure>
+        <p style="font-size:13px; color:color-mix(in srgb, var(--color-text) 55%, transparent); margin:0 0 40px;">Source : Reporterre, 07/05/2022 — d'après le Giec.</p>
+        <div style="display:flex; justify-content:space-between; border-top:1px solid var(--color-divider); padding-top:20px;">
+          <a class="navlink" onClick="{{ goV2 }}" style="color:var(--color-accent);">← Volet 02</a>
+          <a class="navlink" onClick="{{ goV4 }}" style="color:var(--color-accent);">Volet 04 : les gaz →</a>
+        </div>
+      </article>
+    </section>
+    </sc-if>
+
+    <!-- ═══════════════ VOLET 4 ═══════════════ -->
+    <sc-if value="{{ isV4 }}" hint-placeholder-val="{{ false }}">
+    <section>
+      <article style="max-width:720px; margin:0 auto; padding:56px 40px 88px;">
+        <a class="navlink" onClick="{{ goSerie }}" style="color:var(--color-accent);">← La série</a>
+        <div style="display:flex; align-items:center; gap:16px; color:var(--color-accent); font-size:13px; letter-spacing:0.06em; text-transform:uppercase; font-family:var(--font-heading); margin:28px 0 18px;"><span style="width:44px; height:1px; background:var(--color-accent);"></span>Volet 04</div>
+        <h1 style="font-family:var(--font-heading); font-weight:500; font-size:clamp(30px,3.6vw,46px); line-height:1.1; letter-spacing:-0.02em; margin:0 0 24px;">Les gaz à effet de serre d'origine humaine</h1>
+        <p class="lead" style="font-size:17px; line-height:1.75; margin:0 0 28px; color:color-mix(in srgb, var(--color-text) 82%, transparent);">Ils sont au nombre de trois — le dioxyde de carbone (CO₂), le méthane (CH₄) et le protoxyde d'azote (N₂O) — auxquels s'ajoute la famille des gaz fluorés. En 2019, leurs émissions liées aux activités humaines représentaient l'équivalent de 59,1 milliards de tonnes (gigatonnes, Gt) de CO₂. La plupart ayant un pouvoir de réchauffement supérieur à celui du CO₂ (1 g de méthane équivaut à 30 g de CO₂), on les convertit en « équivalent CO₂ » (eqCO₂) pour les comparer.</p>
+        <div style="display:flex; flex-direction:column; gap:16px; margin:0 0 32px;">
+          <div class="card elev-sm" style="padding:22px;"><span class="card-kicker">CO₂ — dioxyde de carbone</span><p class="card-body" style="font-size:15px; opacity:.9;">Le plus émis. Toute combustion en libère : 34,4 Gt/an en moyenne (2010-2019), plus 5,9 Gt/an dus à la déforestation. Sa concentration est passée de 280 ppm en 1750 à 415 ppm en 2022 — la plus élevée depuis au moins 2 millions d'années.</p></div>
+          <div class="card elev-sm" style="padding:22px;"><span class="card-kicker">CH₄ — méthane</span><p class="card-body" style="font-size:15px; opacity:.9;">Principal constituant du gaz naturel : 358 Mt/an. Pouvoir de réchauffement 30 fois supérieur au CO₂ sur 100 ans. Sources : industrie pétrolière et gazière, agriculture (élevage, riziculture), décomposition de la biomasse.</p></div>
+          <div class="card elev-sm" style="padding:22px;"><span class="card-kicker">N₂O — protoxyde d'azote</span><p class="card-body" style="font-size:15px; opacity:.9;">Le « gaz hilarant » — pas de quoi rire : pouvoir de réchauffement environ 300 fois celui du CO₂. Il se forme surtout à partir des engrais azotés et des déjections du bétail dégradés par les bactéries du sol.</p></div>
+          <div class="card elev-sm" style="padding:22px;"><span class="card-kicker">Gaz fluorés</span><p class="card-body" style="font-size:15px; opacity:.9;">HFC, PFC, SF₆, NF₃ : purs produits de la chimie industrielle. Pouvoir de réchauffement de plusieurs centaines à plusieurs milliers de fois celui du CO₂.</p></div>
+        </div>
+        <p style="font-size:13px; color:color-mix(in srgb, var(--color-text) 55%, transparent); margin:0 0 40px;">Source : Reporterre, 07/05/2022 — d'après le Giec.</p>
+        <div style="display:flex; justify-content:space-between; border-top:1px solid var(--color-divider); padding-top:20px;">
+          <a class="navlink" onClick="{{ goV3 }}" style="color:var(--color-accent);">← Volet 03</a>
+          <a class="navlink" onClick="{{ goV5 }}" style="color:var(--color-accent);">Volet 05 : les émetteurs →</a>
+        </div>
+      </article>
+    </section>
+    </sc-if>
+
+    <!-- ═══════════════ VOLET 5 ═══════════════ -->
+    <sc-if value="{{ isV5 }}" hint-placeholder-val="{{ false }}">
+    <section>
+      <article style="max-width:720px; margin:0 auto; padding:56px 40px 88px;">
+        <a class="navlink" onClick="{{ goSerie }}" style="color:var(--color-accent);">← La série</a>
+        <div style="display:flex; align-items:center; gap:16px; color:var(--color-accent); font-size:13px; letter-spacing:0.06em; text-transform:uppercase; font-family:var(--font-heading); margin:28px 0 18px;"><span style="width:44px; height:1px; background:var(--color-accent);"></span>Volet 05</div>
+        <h1 style="font-family:var(--font-heading); font-weight:500; font-size:clamp(30px,3.6vw,46px); line-height:1.1; letter-spacing:-0.02em; margin:0 0 24px;">Qui sont les grands émetteurs de CO₂ ?</h1>
+        <h2 style="font-family:var(--font-heading); font-weight:500; font-size:22px; margin:0 0 12px;">Par pays</h2>
+        <p class="lead" style="font-size:17px; line-height:1.75; margin:0 0 28px; color:color-mix(in srgb, var(--color-text) 82%, transparent);">La Chine est, depuis les années 2000, le premier émetteur mondial : 30,3 % des émissions de CO₂ en 2019, devant les États-Unis (13,4 %), l'Union européenne (7,7 %) et l'Inde (6,8 %). La France compte pour 0,8 % (322 Mt). Mais si l'on regarde le cumul historique depuis 1850, les États-Unis (25 %) et l'Europe (22 %) portent la plus lourde responsabilité — celle de la Chine n'est que de 11 %.</p>
+        <h2 style="font-family:var(--font-heading); font-weight:500; font-size:22px; margin:0 0 12px;">Par habitant</h2>
+        <p class="lead" style="font-size:17px; line-height:1.75; margin:0 0 28px; color:color-mix(in srgb, var(--color-text) 82%, transparent);">Le palmarès change de visage : Canada (15,2 t CO₂/hab. en 2019), Australie (15), Arabie saoudite (14,5), États-Unis (14,4), Russie (11,4) sont très haut, contre 5,8 t pour l'Union européenne. Ces chiffres ne comptent pas les « émissions importées ».</p>
+        <h2 style="font-family:var(--font-heading); font-weight:500; font-size:22px; margin:0 0 12px;">Par secteur</h2>
+        <p class="lead" style="font-size:17px; line-height:1.75; margin:0 0 28px; color:color-mix(in srgb, var(--color-text) 82%, transparent);">Pour le CO₂ émis par combustion, la production d'électricité arrive en tête (40 %), dont les trois quarts à partir de charbon. Suivent les transports (23 %) et l'industrie (23 %). Le secteur des transports est celui qui dépend le plus du pétrole — donc le plus difficile à décarboner.</p>
+        <h2 style="font-family:var(--font-heading); font-weight:500; font-size:22px; margin:0 0 12px;">Par niveau de richesse</h2>
+        <p class="lead" style="font-size:17px; line-height:1.75; margin:0 0 32px; color:color-mix(in srgb, var(--color-text) 82%, transparent);">Les riches émettent beaucoup plus : selon Oxfam, les 10 % les plus riches sont à l'origine de 52 % des émissions cumulées entre 1990 et 2015 ; le 1 % le plus riche, de plus de 15 % — plus du double des 50 % les plus pauvres.</p>
+        <figure style="margin:0 0 36px; border:1px solid var(--color-divider); border-radius:var(--radius-md); overflow:hidden; background:#fff;">
+          <image-slot id="v5fig" shape="rect" fit="contain" placeholder="Émissions de CO₂ par pays / par habitant" style="width:100%; height:360px;"></image-slot>
+        </figure>
+        <p style="font-size:13px; color:color-mix(in srgb, var(--color-text) 55%, transparent); margin:0 0 40px;">Source : Reporterre, 07/05/2022 — Chiffres clés du climat, Oxfam.</p>
+        <div style="display:flex; justify-content:space-between; border-top:1px solid var(--color-divider); padding-top:20px;">
+          <a class="navlink" onClick="{{ goV4 }}" style="color:var(--color-accent);">← Volet 04</a>
+          <a class="navlink" onClick="{{ goV6 }}" style="color:var(--color-accent);">Volet 06 : la preuve →</a>
+        </div>
+      </article>
+    </section>
+    </sc-if>
+
+    <!-- ═══════════════ VOLET 6 ═══════════════ -->
+    <sc-if value="{{ isV6 }}" hint-placeholder-val="{{ false }}">
+    <section>
+      <article style="max-width:720px; margin:0 auto; padding:56px 40px 88px;">
+        <a class="navlink" onClick="{{ goSerie }}" style="color:var(--color-accent);">← La série</a>
+        <div style="display:flex; align-items:center; gap:16px; color:var(--color-accent); font-size:13px; letter-spacing:0.06em; text-transform:uppercase; font-family:var(--font-heading); margin:28px 0 18px;"><span style="width:44px; height:1px; background:var(--color-accent);"></span>Volet 06</div>
+        <h1 style="font-family:var(--font-heading); font-weight:500; font-size:clamp(30px,3.6vw,46px); line-height:1.1; letter-spacing:-0.02em; margin:0 0 24px;">Comment la science a-t-elle établi le réchauffement ?</h1>
+        <p class="lead" style="font-size:17px; line-height:1.75; margin:0 0 22px; color:color-mix(in srgb, var(--color-text) 82%, transparent);">Pour établir avec certitude que l'atmosphère se réchauffe, les spécialistes ont mesuré des dizaines d'indicateurs : la composition en gaz des glaces de l'Antarctique, la nature des pollens dans les tourbières, la densité des squelettes de foraminifères — de minuscules animaux marins — au fond des océans. Ce travail de fourmi a permis de reconstruire la courbe de la température moyenne de l'atmosphère jusqu'à 800 000 ans dans le passé.</p>
+        <p class="lead" style="font-size:17px; line-height:1.75; margin:0 0 32px; color:color-mix(in srgb, var(--color-text) 82%, transparent);">Cette certitude s'appuie aussi sur des modèles climatiques : des outils mathématiques qui répliquent le système Terre, comptant des dizaines de milliers de lignes de code et « moulinés » par des supercalculateurs. Or, ces modèles ne parviennent pas à reproduire les températures enregistrées depuis 1850 en ne tenant compte que des facteurs naturels (activité solaire, volcanisme). Seule l'intégration des émissions humaines de GES leur permet de « coller » aux données mesurées.</p>
+        <figure style="margin:0 0 36px; border:1px solid var(--color-divider); border-radius:var(--radius-md); overflow:hidden; background:#fff;">
+          <image-slot id="v6fig" shape="rect" fit="contain" placeholder="Courbes modélisées : facteurs naturels seuls vs. + facteurs humains" style="width:100%; height:360px;"></image-slot>
+        </figure>
+        <p style="font-size:13px; color:color-mix(in srgb, var(--color-text) 55%, transparent); margin:0 0 40px;">Source : Reporterre, 07/05/2022 — d'après le Giec.</p>
+        <div style="display:flex; justify-content:space-between; border-top:1px solid var(--color-divider); padding-top:20px;">
+          <a class="navlink" onClick="{{ goV5 }}" style="color:var(--color-accent);">← Volet 05</a>
+          <a class="navlink" onClick="{{ goMilan }}" style="color:var(--color-accent);">Aller plus loin : Milankovitch →</a>
+        </div>
+      </article>
+    </section>
+    </sc-if>
+
+    <!-- ═══════════════ MILANKOVITCH ═══════════════ -->
+    <sc-if value="{{ isMilan }}" hint-placeholder-val="{{ false }}">
+    <section>
+      <article style="max-width:720px; margin:0 auto; padding:56px 40px 88px;">
+        <a class="navlink" onClick="{{ goAccueil }}" style="color:var(--color-accent);">← Accueil</a>
+        <div style="display:flex; align-items:center; gap:16px; color:var(--color-accent); font-size:13px; letter-spacing:0.06em; text-transform:uppercase; font-family:var(--font-heading); margin:28px 0 18px;"><span style="width:44px; height:1px; background:var(--color-accent);"></span>Aller plus loin</div>
+        <h1 style="font-family:var(--font-heading); font-weight:500; font-size:clamp(30px,3.6vw,46px); line-height:1.1; letter-spacing:-0.02em; margin:0 0 24px;">Les cycles de Milankovitch</h1>
+        <p class="lead" style="font-size:19px; line-height:1.6; color:color-mix(in srgb, var(--color-text) 90%, transparent); margin:0 0 28px;">Avez-vous déjà entendu un discours climato-sceptique ? L'argument revient souvent : « le réchauffement ne date pas d'hier ; la Terre a connu des glaciations et des réchauffements, nous en vivons simplement un ». Et ils n'ont pas tort — mais il faut comprendre pourquoi cela ne change rien.</p>
+        <p class="lead" style="font-size:17px; line-height:1.75; margin:0 0 22px; color:color-mix(in srgb, var(--color-text) 82%, transparent);">Quand on regarde les écarts de température au cours des millénaires, on voit des variations cycliques, de l'ordre de 100 000 ans entre deux pics, avec des écarts d'environ 10 °C. L'homme n'y est pour rien. Mais le réchauffement qui nous concerne pourrait atteindre 5 °C en l'espace de 300 ans — et non 10 °C sur des dizaines de milliers d'années.</p>
+        <blockquote style="font-family:var(--font-heading); font-weight:500; font-size:24px; line-height:1.4; letter-spacing:-0.01em; margin:32px 0; color:var(--color-text); border-left:2px solid var(--color-accent); padding-left:24px;">« Une voiture qui roule à 100 km/h a deux façons de s'arrêter : freiner, et passer de 100 à 0 en quelques secondes — ou percuter un mur, et passer de 100 à 0 instantanément. Le résultat n'est pas le même. »</blockquote>
+        <figure style="margin:0 0 36px; border:1px solid var(--color-divider); border-radius:var(--radius-md); overflow:hidden; background:#fff;">
+          <image-slot id="milanfig" shape="rect" fit="contain" placeholder="Excentricité, obliquité, précession — les paramètres de Milankovitch" style="width:100%; height:360px;"></image-slot>
+        </figure>
+        <p class="lead" style="font-size:17px; line-height:1.75; margin:0 0 22px; color:color-mix(in srgb, var(--color-text) 82%, transparent);">Ces variations sont dues aux paramètres de l'orbite terrestre — l'excentricité (cycle de 100 000 ans), l'obliquité de l'axe (41 000 ans) et la précession des équinoxes (26 000 ans). La moindre variation modifie la quantité d'énergie solaire reçue à la surface. La théorie fut confirmée expérimentalement en 1976, dans la revue <em>Science</em>, par Jim Hays et ses collègues, grâce à des carottages de sédiments couvrant les 700 000 dernières années.</p>
+        <p class="lead" style="font-size:17px; line-height:1.75; margin:0 0 32px; color:color-mix(in srgb, var(--color-text) 82%, transparent);">Enfin, si les cycles de Milankovitch expliquaient seuls le climat actuel, nous serions entrés dans un nouvel âge glaciaire depuis 5 000 ans. Or l'ellipticité actuelle est très faible : la prochaine glaciation n'aura lieu, au mieux, que dans 41 000 à 64 000 ans. D'ici là, l'excès de CO₂ émis par l'humanité sera déjà un épisode passé — reste à savoir si l'Humanité aura survécu à ses propres erreurs.</p>
+        <p style="font-size:13px; color:color-mix(in srgb, var(--color-text) 55%, transparent); margin:0 0 40px;">Article largement inspiré de louernos-nature.fr — « Cycles de Milankovitch, glaciations et climat » (2020).</p>
+        <div style="display:flex; justify-content:space-between; border-top:1px solid var(--color-divider); padding-top:20px;">
+          <a class="navlink" onClick="{{ goSerie }}" style="color:var(--color-accent);">← Revenir à la série</a>
+          <span></span>
+        </div>
+      </article>
+    </section>
+    </sc-if>
+
+    <!-- ═══════════════ À PROPOS ═══════════════ -->
+    <sc-if value="{{ isApropos }}" hint-placeholder-val="{{ false }}">
+    <section>
+      <div style="max-width:900px; margin:0 auto; padding:64px 40px 88px;">
+        <div style="display:flex; align-items:center; gap:16px; color:var(--color-accent); font-size:13px; letter-spacing:0.06em; text-transform:uppercase; font-family:var(--font-heading); margin-bottom:18px;"><span style="width:44px; height:1px; background:var(--color-accent);"></span>À propos</div>
+        <h1 style="font-family:var(--font-heading); font-weight:500; font-size:clamp(32px,4vw,52px); letter-spacing:-0.02em; margin:0 0 12px; max-width:22ch;">Pourquoi « 16 h 53 » ?</h1>
+        <div style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,320px); gap:56px; align-items:start; margin-top:36px;">
+          <div>
+            <p class="lead" style="font-size:18px; line-height:1.7; margin:0 0 22px; color:color-mix(in srgb, var(--color-text) 88%, transparent);">Le réchauffement climatique n'est plus un fantasme. Aujourd'hui, il faut l'intégrer à notre vision du monde. J'explique ici quels sont les mécanismes en jeu, et je vous propose de réfléchir ensemble sur les solutions que nous pouvons apporter.</p>
+            <p class="lead" style="font-size:16px; line-height:1.7; margin:0 0 22px; color:color-mix(in srgb, var(--color-text) 78%, transparent);">Ce site reprend et prolonge la page « 16h53 » : un espace de vulgarisation scientifique où l'on prend le temps d'expliquer, sans jargon et sans catastrophisme, ce que la science observe — et ce que cela signifie pour notre quotidien.</p>
+            <p class="lead" style="font-size:16px; line-height:1.7; margin:0; color:color-mix(in srgb, var(--color-text) 78%, transparent);">Le nom fait référence à l'heure qu'il serait sur l'horloge du climat : il est déjà tard, mais pas trop tard. Chaque fraction de degré évitée compte.</p>
+          </div>
+          <div class="card elev-sm" style="padding:22px;">
+            <span class="card-kicker">La page en bref</span>
+            <div style="display:flex; flex-direction:column; gap:14px; margin-top:8px;">
+              <div><p style="margin:0; font-size:12px; color:color-mix(in srgb,var(--color-text) 55%,transparent); text-transform:uppercase; letter-spacing:.05em;">Catégorie</p><p style="margin:2px 0 0; font-size:15px;">Site web de science</p></div>
+              <div><p style="margin:0; font-size:12px; color:color-mix(in srgb,var(--color-text) 55%,transparent); text-transform:uppercase; letter-spacing:.05em;">Depuis</p><p style="margin:2px 0 0; font-size:15px;">Août 2021</p></div>
+              <div><p style="margin:0; font-size:12px; color:color-mix(in srgb,var(--color-text) 55%,transparent); text-transform:uppercase; letter-spacing:.05em;">Format</p><p style="margin:2px 0 0; font-size:15px;">Articles didactiques &amp; infographies</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    </sc-if>
+
+    <!-- ═══════════════ CONTACT ═══════════════ -->
+    <sc-if value="{{ isContact }}" hint-placeholder-val="{{ false }}">
+    <section>
+      <div style="max-width:640px; margin:0 auto; padding:64px 40px 88px;">
+        <div style="display:flex; align-items:center; gap:16px; color:var(--color-accent); font-size:13px; letter-spacing:0.06em; text-transform:uppercase; font-family:var(--font-heading); margin-bottom:18px;"><span style="width:44px; height:1px; background:var(--color-accent);"></span>Rester informé</div>
+        <h1 style="font-family:var(--font-heading); font-weight:500; font-size:clamp(30px,3.6vw,44px); letter-spacing:-0.02em; margin:0 0 12px;">Suivre 16h53</h1>
+        <p class="lead" style="font-size:17px; line-height:1.65; margin:0 0 32px; color:color-mix(in srgb, var(--color-text) 80%, transparent);">Un nouveau volet ou un nouvel article ? Laissez votre e-mail, ou retrouvez la page sur Facebook.</p>
+        <div style="display:flex; gap:10px; margin-bottom:20px;">
+          <input class="input" type="email" placeholder="votre@email.fr" aria-label="Adresse e-mail" style="flex:1;" />
+          <button type="button" class="btn btn-primary">S'abonner</button>
+        </div>
+        <a class="btn btn-secondary" href="https://www.facebook.com/16h53" target="_blank" rel="noopener">Voir la page Facebook →</a>
+      </div>
+    </section>
+    </sc-if>
+
+  </main>
+
+  <footer style="border-top:1px solid var(--color-divider);">
+    <div style="max-width:1160px; margin:0 auto; padding:36px 40px; display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap; font-size:13px; color:color-mix(in srgb, var(--color-text) 55%, transparent);">
+      <span style="font-family:var(--font-heading); font-size:16px; color:var(--color-text);">16<span style="color:var(--color-accent);">h</span>53</span>
+      <span>La fin du monde, c'est pour demain ; à 16 h 53 — page didactique sur le réchauffement climatique.</span>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { view: 'accueil' };
+  renderVals() {
+    const v = this.state.view;
+    const go = (x) => () => {
+      this.setState({ view: x });
+      if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    return {
+      isAccueil: v === 'accueil',
+      isSerie: v === 'serie',
+      isV1: v === 'v1', isV2: v === 'v2', isV3: v === 'v3',
+      isV4: v === 'v4', isV5: v === 'v5', isV6: v === 'v6',
+      isMilan: v === 'milan', isApropos: v === 'apropos', isContact: v === 'contact',
+      goAccueil: go('accueil'), goSerie: go('serie'),
+      goV1: go('v1'), goV2: go('v2'), goV3: go('v3'),
+      goV4: go('v4'), goV5: go('v5'), goV6: go('v6'),
+      goMilan: go('milan'), goApropos: go('apropos'), goContact: go('contact'),
+    };
+  }
+}
+</script>
+</body>
+</html>
