@@ -1,15 +1,18 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La fin du monde, c'est pour demain ; à 16h53</title>
+<meta name="description" content="Comprendre le réchauffement climatique, pour de vrai — la science, les chiffres et les rapports du GIEC, expliqués pas à pas.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='25' x='2' font-size='22'%3E%F0%9F%94%A5%3C/text%3E%3C/svg%3E">
 <script src="./support.js"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="_ds/nocturne-2f0d831e-e030-4315-b516-dd766d15687f/styles.css">
-<script src="_ds/nocturne-2f0d831e-e030-4315-b516-dd766d15687f/_ds_bundle.js"></script>
+<link rel="stylesheet" href="ds/styles.css">
+<script src="ds/ds_bundle.js"></script>
 <script src="./image-slot.js"></script>
 <script src="./posts-data.js"></script>
 <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
@@ -19,8 +22,19 @@
 <style>
   html { scroll-behavior:smooth; }
   body { margin:0; background:#0f111c; }
-  a.navlink { color:color-mix(in srgb, var(--color-text) 74%, transparent); text-decoration:none; font-size:14px; font-family:var(--font-heading); white-space:nowrap; cursor:pointer; }
-  a.navlink:hover { color:var(--color-accent); }
+  /* Ces quatre éléments portent toute la navigation du site : ce sont des
+     <button> pour être atteignables au clavier. On leur retire l'apparence
+     native du bouton, on garde le comportement. */
+  .navlink, .theme-card, .volet-chip, .art-row {
+    font:inherit; color:inherit; text-align:inherit; background:none;
+    border:0; padding:0; margin:0; cursor:pointer; -webkit-appearance:none; appearance:none;
+  }
+  .navlink { color:color-mix(in srgb, var(--color-text) 74%, transparent); text-decoration:none; font-size:14px; font-family:var(--font-heading); white-space:nowrap; }
+  .navlink:hover { color:var(--color-accent); }
+  .theme-card, .volet-chip, .art-row { display:block; width:100%; }
+  .navlink:focus-visible, .theme-card:focus-visible, .volet-chip:focus-visible, .art-row:focus-visible {
+    outline:2px solid var(--color-accent); outline-offset:3px;
+  }
   .prose { text-wrap:pretty; }
   .katex { color:inherit; font-size:1.05em; }
   .katex-display { margin:22px 0 !important; text-align:left; overflow-x:auto; overflow-y:hidden; padding:2px 0; }
@@ -38,11 +52,11 @@
 <div style="min-height:100vh; color:var(--color-text); font-family:var(--font-body); background:radial-gradient(1200px 760px at 84% -180px, color-mix(in srgb, var(--color-accent-900) 66%, transparent), transparent 60%), radial-gradient(1100px 820px at -12% 108%, color-mix(in srgb, black 34%, transparent), transparent 55%), var(--color-bg);">
 
   <nav style="position:sticky; top:0; z-index:60; display:flex; align-items:center; gap:22px; padding:15px 40px; background:color-mix(in srgb, #0f111c 86%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--color-divider); overflow-x:auto;">
-    <a class="navlink" onClick="{{ goHome }}" style="font-size:19px; font-weight:500; color:var(--color-text); margin-right:auto; letter-spacing:-0.01em;">16<span style="color:var(--color-accent);">h</span>53</a>
+    <button type="button" class="navlink" onClick="{{ goHome }}" style="font-size:19px; font-weight:500; color:var(--color-text); margin-right:auto; letter-spacing:-0.01em;">16<span style="color:var(--color-accent);">h</span>53</button>
     <sc-for list="{{ navThemes }}" as="t" hint-placeholder-count="7">
-      <a class="navlink" onClick="{{ t.open }}">{{ t.short }}</a>
+      <button type="button" class="navlink" onClick="{{ t.open }}">{{ t.short }}</button>
     </sc-for>
-    <a class="navlink" onClick="{{ openSommaire }}" style="color:var(--color-accent);">Sommaire</a>
+    <button type="button" class="navlink" onClick="{{ openSommaire }}" style="color:var(--color-accent);">Sommaire</button>
   </nav>
 
   <!-- ═══════════ HOME ═══════════ -->
@@ -50,7 +64,7 @@
   <main>
     <section style="position:relative;">
       <div style="position:relative; height:min(90vh,820px); min-height:600px; overflow:hidden;">
-        <div class="lighten" style="position:absolute; inset:0; transform:scale(2.35); transform-origin:center;"><image-slot id="heroFire2" shape="rect" src="assets/terre-en-feu.png" fit="contain" placeholder="Terre en feu" style="width:100%; height:100%;"></image-slot></div>
+        <div class="lighten" style="position:absolute; inset:0; transform:scale(2.35); transform-origin:center;"><image-slot id="heroFire2" shape="rect" src="assets/terre-en-feu.jpg" fit="contain" placeholder="Terre en feu" style="width:100%; height:100%;"></image-slot></div>
         <div style="position:absolute; inset:0; background:linear-gradient(180deg, color-mix(in srgb, #0f111c 58%, transparent) 0%, color-mix(in srgb, #0f111c 22%, transparent) 42%, color-mix(in srgb, #0f111c 92%, transparent) 100%);"></div>
         <div style="position:absolute; inset:0; z-index:1; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; text-align:center; padding:0 40px 64px;">
           <div style="max-width:1120px;">
@@ -87,10 +101,10 @@
       </div>
       <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px;">
         <sc-for list="{{ volets }}" as="v" hint-placeholder-count="6">
-          <div class="volet-chip" onClick="{{ v.open }}" style="border:1px solid var(--color-divider); border-radius:var(--radius-md); padding:22px 22px 24px; background:color-mix(in srgb, var(--color-section) 60%, transparent); display:flex; flex-direction:column; gap:14px; min-height:150px;">
+          <button type="button" class="volet-chip" onClick="{{ v.open }}" style="border:1px solid var(--color-divider); border-radius:var(--radius-md); padding:22px 22px 24px; background:color-mix(in srgb, var(--color-section) 60%, transparent); display:flex; flex-direction:column; gap:14px; min-height:150px;">
             <span style="font-family:var(--font-heading); font-weight:600; font-size:34px; line-height:1; color:var(--color-accent); font-feature-settings:'tnum' 1;">{{ v.num }}</span>
             <span class="prose" style="font-family:var(--font-heading); font-weight:500; font-size:17px; line-height:1.28; letter-spacing:-0.01em;">{{ v.title }}</span>
-          </div>
+          </button>
         </sc-for>
       </div>
     </section>
@@ -101,14 +115,14 @@
       <h2 style="font-family:var(--font-heading); font-weight:500; font-size:clamp(26px,3vw,40px); letter-spacing:-0.02em; margin:0 0 30px;">Explorer par thème</h2>
       <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(232px,1fr)); gap:14px;">
         <sc-for list="{{ themeCards }}" as="c" hint-placeholder-count="7">
-          <div class="theme-card" onClick="{{ c.open }}" style="position:relative; border:1px solid var(--color-divider); border-radius:var(--radius-md); padding:24px; background:color-mix(in srgb, var(--color-section) 46%, transparent); display:flex; flex-direction:column; gap:16px; min-height:172px;">
+          <button type="button" class="theme-card" onClick="{{ c.open }}" style="position:relative; border:1px solid var(--color-divider); border-radius:var(--radius-md); padding:24px; background:color-mix(in srgb, var(--color-section) 46%, transparent); display:flex; flex-direction:column; gap:16px; min-height:172px;">
             <div style="display:flex; align-items:flex-start; justify-content:space-between;">
               <span style="display:inline-flex; align-items:center; justify-content:center; width:46px; height:46px; border-radius:11px; background:color-mix(in srgb, var(--color-accent-900) 62%, transparent); border:1px solid color-mix(in srgb, var(--color-accent) 40%, transparent); color:var(--color-accent);"><i class="ph {{ c.icon }}" style="font-size:23px;"></i></span>
               <span style="font-family:var(--font-heading); font-weight:600; font-size:32px; line-height:1; color:color-mix(in srgb, var(--color-text) 22%, transparent); font-feature-settings:'tnum' 1;">{{ c.n }}</span>
             </div>
-            <h3 style="font-family:var(--font-heading); font-weight:500; font-size:20px; line-height:1.18; letter-spacing:-0.01em; margin:auto 0 0;">{{ c.label }}</h3>
-            <div style="display:flex; align-items:center; gap:8px; font-family:var(--font-heading); font-size:12.5px; color:color-mix(in srgb, var(--color-text) 55%, transparent);">{{ c.count }}<i class="ph ph-arrow-right" style="font-size:14px; color:var(--color-accent); margin-left:auto;"></i></div>
-          </div>
+            <span style="display:block; font-family:var(--font-heading); font-weight:500; font-size:20px; line-height:1.18; letter-spacing:-0.01em; margin:auto 0 0;">{{ c.label }}</span>
+            <span style="display:flex; align-items:center; gap:8px; font-family:var(--font-heading); font-size:12.5px; color:color-mix(in srgb, var(--color-text) 55%, transparent);">{{ c.count }}<i class="ph ph-arrow-right" style="font-size:14px; color:var(--color-accent); margin-left:auto;"></i></span>
+          </button>
         </sc-for>
       </div>
     </section>
@@ -152,11 +166,11 @@
           <span style="font-family:var(--font-heading); font-size:13px; color:color-mix(in srgb, var(--color-text) 52%, transparent); margin-left:auto;">{{ grp.count }}</span>
         </div>
         <sc-for list="{{ grp.items }}" as="a" hint-placeholder-count="4">
-          <div class="art-row" onClick="{{ a.open }}" style="display:grid; grid-template-columns:96px 1fr auto; gap:18px; align-items:baseline; padding:13px 12px; border-radius:8px;">
+          <button type="button" class="art-row" onClick="{{ a.open }}" style="display:grid; grid-template-columns:96px 1fr auto; gap:18px; align-items:baseline; padding:13px 12px; border-radius:8px;">
             <span style="font-family:var(--font-heading); font-size:12.5px; color:var(--color-accent-300); font-feature-settings:'tnum' 1;">{{ a.date }}</span>
             <span class="prose" style="font-size:15.5px; line-height:1.4;">{{ a.title }}</span>
             <i class="ph ph-arrow-right" style="font-size:15px; color:var(--color-accent);"></i>
-          </div>
+          </button>
         </sc-for>
       </section>
     </sc-for>
@@ -175,17 +189,17 @@
     <p class="prose" style="font-size:17px; line-height:1.6; margin:0 0 36px; max-width:60ch; color:color-mix(in srgb, var(--color-text) 80%, transparent);">{{ theme.blurb }}</p>
     <div style="display:flex; flex-direction:column; gap:12px;">
       <sc-for list="{{ theme.articles }}" as="a" hint-placeholder-count="6">
-        <div class="art-row" onClick="{{ a.open }}" style="display:grid; grid-template-columns:1fr auto; gap:22px; align-items:center; border:1px solid var(--color-divider); border-radius:var(--radius-md); padding:20px 22px; background:color-mix(in srgb, var(--color-section) 34%, transparent);">
+        <button type="button" class="art-row" onClick="{{ a.open }}" style="display:grid; grid-template-columns:1fr auto; gap:22px; align-items:center; border:1px solid var(--color-divider); border-radius:var(--radius-md); padding:20px 22px; background:color-mix(in srgb, var(--color-section) 34%, transparent);">
           <div style="min-width:0;">
             <div style="display:flex; align-items:center; gap:12px; margin-bottom:9px;">
               <sc-if value="{{ a.num }}" hint-placeholder-val="{{ false }}"><span style="font-family:var(--font-heading); font-weight:600; font-size:14px; color:var(--color-accent);">{{ a.numLabel }}</span></sc-if>
               <span class="tag tag-outline">{{ a.date }}</span>
             </div>
-            <h3 class="prose" style="font-family:var(--font-heading); font-weight:500; font-size:19px; line-height:1.25; letter-spacing:-0.01em; margin:0 0 7px;">{{ a.title }}</h3>
-            <p class="prose" style="font-size:14px; line-height:1.5; margin:0; color:color-mix(in srgb, var(--color-text) 64%, transparent); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">{{ a.excerpt }}</p>
+            <span class="prose" style="display:block; font-family:var(--font-heading); font-weight:500; font-size:19px; line-height:1.25; letter-spacing:-0.01em; margin:0 0 7px;">{{ a.title }}</span>
+            <span class="prose" style="display:-webkit-box; font-size:14px; line-height:1.5; margin:0; color:color-mix(in srgb, var(--color-text) 64%, transparent); -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">{{ a.excerpt }}</span>
           </div>
           <i class="ph ph-arrow-right" style="font-size:18px; color:var(--color-accent);"></i>
-        </div>
+        </button>
       </sc-for>
     </div>
   </main>
@@ -232,16 +246,16 @@
 
     <nav style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:52px; border-top:1px solid var(--color-divider); padding-top:26px;">
       <sc-if value="{{ article.hasPrev }}" hint-placeholder-val="{{ false }}">
-        <div class="art-row" onClick="{{ article.prevOpen }}" style="border:1px solid var(--color-divider); border-radius:var(--radius-md); padding:16px 18px; background:color-mix(in srgb, var(--color-section) 34%, transparent);">
+        <button type="button" class="art-row" onClick="{{ article.prevOpen }}" style="border:1px solid var(--color-divider); border-radius:var(--radius-md); padding:16px 18px; background:color-mix(in srgb, var(--color-section) 34%, transparent);">
           <div style="font-family:var(--font-heading); font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:color-mix(in srgb, var(--color-text) 55%, transparent); margin-bottom:6px;"><i class="ph ph-arrow-left"></i> Précédent</div>
           <div class="prose" style="font-family:var(--font-heading); font-size:15px; line-height:1.3;">{{ article.prevTitle }}</div>
-        </div>
+        </button>
       </sc-if>
       <sc-if value="{{ article.hasNext }}" hint-placeholder-val="{{ false }}">
-        <div class="art-row" onClick="{{ article.nextOpen }}" style="grid-column:2; text-align:right; border:1px solid var(--color-divider); border-radius:var(--radius-md); padding:16px 18px; background:color-mix(in srgb, var(--color-section) 34%, transparent);">
+        <button type="button" class="art-row" onClick="{{ article.nextOpen }}" style="grid-column:2; text-align:right; border:1px solid var(--color-divider); border-radius:var(--radius-md); padding:16px 18px; background:color-mix(in srgb, var(--color-section) 34%, transparent);">
           <div style="font-family:var(--font-heading); font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:color-mix(in srgb, var(--color-text) 55%, transparent); margin-bottom:6px;">Suivant <i class="ph ph-arrow-right"></i></div>
           <div class="prose" style="font-family:var(--font-heading); font-size:15px; line-height:1.3;">{{ article.nextTitle }}</div>
-        </div>
+        </button>
       </sc-if>
     </nav>
   </main>
@@ -382,7 +396,7 @@ class Component extends DCLogic {
         cat: k, label: meta[k].label, icon: meta[k].icon,
         count: n + (n > 1 ? " articles" : " article"),
         items: l.map((p, i) => ({
-          date: p.date, title: (k === "serie" ? "" : "") + this._title(p),
+          date: p.date, title: this._title(p),
           open: () => this._nav("article", k, p.id)
         }))
       };
