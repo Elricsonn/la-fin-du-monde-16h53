@@ -2,3 +2,14 @@
 uploads/
 .thumbnail
 .DS_Store
+
+# Matière source de conception — non publiable (règle du 2026-08-08 :
+# ce qui ne nourrit pas le site relève de la conception, donc du privé)
+_alltext.txt
+fb_posts_text.txt
+posts_clean.json
+16h53 - styles.dc.html
+
+# Outillage du design system — jamais chargé par la page
+ds/_adherence.oxlintrc.json
+ds/readme.md
