@@ -130,15 +130,15 @@
 
     <sc-if value="{{ roman }}" hint-placeholder-val="{{ false }}">
     <section style="max-width:1200px; margin:0 auto; padding:0 40px 80px;">
-      <div style="border:1px solid var(--color-divider); border-radius:var(--radius-md); padding:28px 30px; background:color-mix(in srgb, var(--color-section) 40%, transparent); display:flex; gap:26px; align-items:center; flex-wrap:wrap;">
+      <a class="theme-card" href="../le-7e-initie/index.html" style="display:flex; text-decoration:none; color:inherit; text-align:left; border:1px solid var(--color-divider); border-radius:var(--radius-md); padding:28px 30px; background:color-mix(in srgb, var(--color-section) 40%, transparent); display:flex; gap:26px; align-items:center; flex-wrap:wrap;">
         <span style="display:inline-flex; width:52px; height:52px; align-items:center; justify-content:center; border-radius:13px; background:color-mix(in srgb, var(--color-accent-900) 62%, transparent); border:1px solid color-mix(in srgb, var(--color-accent) 40%, transparent); color:var(--color-accent); flex:none;"><i class="ph ph-book" style="font-size:26px;"></i></span>
         <div style="flex:1; min-width:260px;">
           <div style="font-family:var(--font-heading); font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--color-accent); margin-bottom:8px;">Du même auteur</div>
           <h3 style="font-family:var(--font-heading); font-weight:800; font-size:22px; letter-spacing:-0.01em; margin:0 0 7px;">{{ roman.title }}</h3>
           <p class="prose" style="font-size:14.5px; line-height:1.55; margin:0; color:color-mix(in srgb, var(--color-text) 72%, transparent); max-width:74ch;">{{ roman.blurb }}</p>
         </div>
-        <button class="btn btn-secondary" onClick="{{ roman.open }}" style="flex:none;">En savoir plus</button>
-      </div>
+        <span class="btn btn-secondary" style="flex:none; pointer-events:none;">Découvrir le roman</span>
+      </a>
     </section>
     </sc-if>
 
@@ -383,11 +383,12 @@ class Component extends DCLogic {
       num: String(i + 1), title: this._title(p).replace(/^\d+\.\s*/, ""), open: () => this._nav("article", "serie", p.id)
     }));
 
-    const romanPost = (this.state.posts || []).find(p => p.cat === "roman");
-    const roman = romanPost ? { title: meta.roman.label, blurb: "Un roman thriller ésotérique. " + this._excerpt(romanPost), open: () => this._nav("article", "roman", romanPost.id) } : null;
+    // Le roman a son propre site : le cartouche y renvoie et ne dépend plus
+    // d'aucune publication locale.
+    const roman = { title: meta.roman.label, blurb: meta.roman.blurb };
 
     // SOMMAIRE — index complet par thème, classé par date
-    const sommOrder = [...order, "roman"];
+    const sommOrder = [...order];
     const sommaire = sommOrder.map(k => {
       let l = this._list(k);
       if (k === "serie") l = [...l].sort((a, b) => (a.order || 0) - (b.order || 0));
