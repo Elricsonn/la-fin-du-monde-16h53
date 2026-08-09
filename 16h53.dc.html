@@ -21,7 +21,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
 <style>
   html { scroll-behavior:smooth; }
-  body { margin:0; background:#0f111c; }
+  body { margin:0; background:var(--color-bg); }
   /* Ces quatre éléments portent toute la navigation du site : ce sont des
      <button> pour être atteignables au clavier. On leur retire l'apparence
      native du bouton, on garde le comportement. */
@@ -69,9 +69,9 @@
         <div style="position:absolute; inset:0; background:linear-gradient(180deg, color-mix(in srgb, #0f111c 58%, transparent) 0%, color-mix(in srgb, #0f111c 22%, transparent) 42%, color-mix(in srgb, #0f111c 92%, transparent) 100%);"></div>
         <div style="position:absolute; inset:0; z-index:1; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; text-align:center; padding:0 40px 64px;">
           <div style="max-width:1120px;">
-            <div style="font-family:var(--font-heading); font-size:clamp(11px,1vw,13px); letter-spacing:0.3em; text-transform:uppercase; color:var(--color-accent); margin-bottom:14px;">La fin du monde, c'est pour demain&#8239;; à</div>
-            <div style="font-family:var(--font-heading); font-weight:600; font-size:clamp(92px,17vw,224px); line-height:0.78; letter-spacing:-0.05em; text-shadow:0 0 80px color-mix(in srgb, var(--color-accent) 50%, transparent);">16<span style="color:var(--color-accent);">h</span>53</div>
-            <p class="prose" style="max-width:56ch; margin:28px auto 0; font-size:clamp(16px,1.4vw,19px); line-height:1.6; color:color-mix(in srgb, var(--color-text) 88%, transparent);">Comprendre le réchauffement climatique, pour de vrai — la science, les chiffres et les rapports du GIEC, expliqués pas à pas.</p>
+            <div style="font-family:var(--font-heading); font-size:clamp(11px,1vw,13px); letter-spacing:0.3em; text-transform:uppercase; color:var(--color-accent); margin-bottom:48px;">La fin du monde, c'est pour demain&#8239;; à</div>
+            <div style="font-family:var(--font-heading); font-weight:800; font-size:clamp(92px,17vw,224px); line-height:0.78; letter-spacing:-0.05em; text-shadow:0 0 80px color-mix(in srgb, var(--color-accent) 50%, transparent);">16<span style="color:var(--color-accent);">h</span>53</div>
+            <p class="prose" style="max-width:56ch; margin:52px auto 0; font-size:clamp(16px,1.4vw,19px); line-height:1.6; color:color-mix(in srgb, var(--color-text) 88%, transparent);">Comprendre le réchauffement climatique, pour de vrai — la science, les chiffres et les rapports du GIEC, expliqués pas à pas.</p>
             <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:34px;">
               <button class="btn btn-primary" onClick="{{ openDossier }}">Commencer le dossier climat</button>
               <button class="btn btn-ghost" onClick="{{ scrollThemes }}">Explorer par thème</button>
@@ -82,10 +82,10 @@
 
       <div style="position:relative; z-index:1; background:radial-gradient(900px 420px at 85% -40%, color-mix(in srgb, var(--color-section-glow) 66%, transparent), transparent 64%), var(--color-section); border-top:1px solid var(--color-divider); border-bottom:1px solid var(--color-divider);">
         <div style="max-width:1200px; margin:0 auto; padding:38px 40px; display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:28px;">
-          <div><p style="font-family:var(--font-heading); font-weight:500; font-size:clamp(30px,3.2vw,44px); line-height:1; margin:0; font-feature-settings:'tnum' 1;">+1,55&#8239;°C</p><p style="font-size:12.5px; letter-spacing:0.03em; text-transform:uppercase; margin:11px 0 0; color:color-mix(in srgb, var(--color-text) 62%, transparent);">réchauffement en 2024 vs 1850-1900</p><p style="font-size:11px; margin:6px 0 0; color:var(--color-accent-300);">1ʳᵉ année au-delà de +1,5&#8239;°C · OMM 2024</p></div>
-          <div><p style="font-family:var(--font-heading); font-weight:500; font-size:clamp(30px,3.2vw,44px); line-height:1; margin:0; font-feature-settings:'tnum' 1;">423&#8239;ppm</p><p style="font-size:12.5px; letter-spacing:0.03em; text-transform:uppercase; margin:11px 0 0; color:color-mix(in srgb, var(--color-text) 62%, transparent);">de CO₂ en 2024, contre 280 en 1750</p><p style="font-size:11px; margin:6px 0 0; color:var(--color-accent-300);">record, +3,8 ppm en un an · NOAA</p></div>
-          <div><p style="font-family:var(--font-heading); font-weight:500; font-size:clamp(30px,3.2vw,44px); line-height:1; margin:0; font-feature-settings:'tnum' 1;">57,1&#8239;Gt</p><p style="font-size:12.5px; letter-spacing:0.03em; text-transform:uppercase; margin:11px 0 0; color:color-mix(in srgb, var(--color-text) 62%, transparent);">d'eqCO₂ émis en 2023</p><p style="font-size:11px; margin:6px 0 0; color:var(--color-accent-300);">record mondial · PNUE 2024</p></div>
-          <div><p style="font-family:var(--font-heading); font-weight:500; font-size:clamp(30px,3.2vw,44px); line-height:1; margin:0; font-feature-settings:'tnum' 1;">{{ total }}</p><p style="font-size:12.5px; letter-spacing:0.03em; text-transform:uppercase; margin:11px 0 0; color:color-mix(in srgb, var(--color-text) 62%, transparent);">publications, en version originale</p><p style="font-size:11px; margin:6px 0 0; color:var(--color-accent-300);">archive 2021 → 2024</p></div>
+          <div><p style="font-family:var(--font-heading); font-weight:800; font-size:clamp(30px,3.2vw,44px); line-height:1; margin:0; font-feature-settings:'tnum' 1;">+1,55&#8239;°C</p><p style="font-size:12.5px; letter-spacing:0.03em; text-transform:uppercase; margin:11px 0 0; color:color-mix(in srgb, var(--color-text) 62%, transparent);">réchauffement en 2024 vs 1850-1900</p><p style="font-size:11px; margin:6px 0 0; color:var(--color-accent-300);">1ʳᵉ année au-delà de +1,5&#8239;°C · OMM 2024</p></div>
+          <div><p style="font-family:var(--font-heading); font-weight:800; font-size:clamp(30px,3.2vw,44px); line-height:1; margin:0; font-feature-settings:'tnum' 1;">423&#8239;ppm</p><p style="font-size:12.5px; letter-spacing:0.03em; text-transform:uppercase; margin:11px 0 0; color:color-mix(in srgb, var(--color-text) 62%, transparent);">de CO₂ en 2024, contre 280 en 1750</p><p style="font-size:11px; margin:6px 0 0; color:var(--color-accent-300);">record, +3,8 ppm en un an · NOAA</p></div>
+          <div><p style="font-family:var(--font-heading); font-weight:800; font-size:clamp(30px,3.2vw,44px); line-height:1; margin:0; font-feature-settings:'tnum' 1;">57,1&#8239;Gt</p><p style="font-size:12.5px; letter-spacing:0.03em; text-transform:uppercase; margin:11px 0 0; color:color-mix(in srgb, var(--color-text) 62%, transparent);">d'eqCO₂ émis en 2023</p><p style="font-size:11px; margin:6px 0 0; color:var(--color-accent-300);">record mondial · PNUE 2024</p></div>
+          <div><p style="font-family:var(--font-heading); font-weight:800; font-size:clamp(30px,3.2vw,44px); line-height:1; margin:0; font-feature-settings:'tnum' 1;">{{ total }}</p><p style="font-size:12.5px; letter-spacing:0.03em; text-transform:uppercase; margin:11px 0 0; color:color-mix(in srgb, var(--color-text) 62%, transparent);">publications, en version originale</p><p style="font-size:11px; margin:6px 0 0; color:var(--color-accent-300);">archive 2021 → 2024</p></div>
         </div>
         <div style="max-width:1200px; margin:0 auto; padding:0 40px 30px; font-size:11.5px; color:color-mix(in srgb, var(--color-text) 46%, transparent);">Indicateurs actualisés en juillet 2026 (OMM, NOAA, PNUE). Les articles ci-dessous conservent les chiffres d'origine de leur date de publication.</div>
       </div>
@@ -96,15 +96,15 @@
       <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-bottom:26px;">
         <div>
           <div style="display:flex; align-items:center; gap:12px; color:var(--color-accent); font-size:12px; letter-spacing:0.14em; text-transform:uppercase; font-family:var(--font-heading); margin-bottom:12px;"><i class="ph ph-graduation-cap" style="font-size:17px;"></i>Par où commencer</div>
-          <h2 style="font-family:var(--font-heading); font-weight:500; font-size:clamp(26px,3vw,40px); letter-spacing:-0.02em; margin:0;">Le cours en six volets</h2>
+          <h2 style="font-family:var(--font-heading); font-weight:800; font-size:clamp(26px,3vw,40px); letter-spacing:-0.02em; margin:0;">Le cours en six volets</h2>
         </div>
         <p class="prose" style="max-width:38ch; font-size:15px; line-height:1.6; margin:0; color:color-mix(in srgb, var(--color-text) 68%, transparent);">« Qu'est-ce que le réchauffement climatique&#8239;? » — de la définition aux preuves scientifiques, une série à lire dans l'ordre.</p>
       </div>
       <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px;">
         <sc-for list="{{ volets }}" as="v" hint-placeholder-count="6">
           <button type="button" class="volet-chip" onClick="{{ v.open }}" style="border:1px solid var(--color-divider); border-radius:var(--radius-md); padding:22px 22px 24px; background:color-mix(in srgb, var(--color-section) 60%, transparent); display:flex; flex-direction:column; gap:14px; min-height:150px;">
-            <span style="font-family:var(--font-heading); font-weight:600; font-size:34px; line-height:1; color:var(--color-accent); font-feature-settings:'tnum' 1;">{{ v.num }}</span>
-            <span class="prose" style="font-family:var(--font-heading); font-weight:500; font-size:17px; line-height:1.28; letter-spacing:-0.01em;">{{ v.title }}</span>
+            <span style="font-family:var(--font-heading); font-weight:800; font-size:34px; line-height:1; color:var(--color-accent); font-feature-settings:'tnum' 1;">{{ v.num }}</span>
+            <span class="prose" style="font-family:var(--font-heading); font-weight:800; font-size:17px; line-height:1.28; letter-spacing:-0.01em;">{{ v.title }}</span>
           </button>
         </sc-for>
       </div>
@@ -113,15 +113,15 @@
     <!-- Explore by theme -->
     <section id="themes" style="max-width:1200px; margin:0 auto; padding:72px 40px 88px;">
       <div style="display:flex; align-items:center; gap:12px; color:var(--color-accent); font-size:12px; letter-spacing:0.14em; text-transform:uppercase; font-family:var(--font-heading); margin-bottom:12px;"><i class="ph ph-squares-four" style="font-size:17px;"></i>Toutes les thématiques</div>
-      <h2 style="font-family:var(--font-heading); font-weight:500; font-size:clamp(26px,3vw,40px); letter-spacing:-0.02em; margin:0 0 30px;">Explorer par thème</h2>
+      <h2 style="font-family:var(--font-heading); font-weight:800; font-size:clamp(26px,3vw,40px); letter-spacing:-0.02em; margin:0 0 30px;">Explorer par thème</h2>
       <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(232px,1fr)); gap:14px;">
         <sc-for list="{{ themeCards }}" as="c" hint-placeholder-count="7">
           <button type="button" class="theme-card" onClick="{{ c.open }}" style="position:relative; border:1px solid var(--color-divider); border-radius:var(--radius-md); padding:24px; background:color-mix(in srgb, var(--color-section) 46%, transparent); display:flex; flex-direction:column; gap:16px; min-height:172px;">
             <div style="display:flex; align-items:flex-start; justify-content:space-between;">
               <span style="display:inline-flex; align-items:center; justify-content:center; width:46px; height:46px; border-radius:11px; background:color-mix(in srgb, var(--color-accent-900) 62%, transparent); border:1px solid color-mix(in srgb, var(--color-accent) 40%, transparent); color:var(--color-accent);"><i class="ph {{ c.icon }}" style="font-size:23px;"></i></span>
-              <span style="font-family:var(--font-heading); font-weight:600; font-size:32px; line-height:1; color:color-mix(in srgb, var(--color-text) 22%, transparent); font-feature-settings:'tnum' 1;">{{ c.n }}</span>
+              <span style="font-family:var(--font-heading); font-weight:800; font-size:32px; line-height:1; color:color-mix(in srgb, var(--color-text) 22%, transparent); font-feature-settings:'tnum' 1;">{{ c.n }}</span>
             </div>
-            <span style="display:block; font-family:var(--font-heading); font-weight:500; font-size:20px; line-height:1.18; letter-spacing:-0.01em; margin:auto 0 0;">{{ c.label }}</span>
+            <span style="display:block; font-family:var(--font-heading); font-weight:800; font-size:20px; line-height:1.18; letter-spacing:-0.01em; margin:auto 0 0;">{{ c.label }}</span>
             <span style="display:flex; align-items:center; gap:8px; font-family:var(--font-heading); font-size:12.5px; color:color-mix(in srgb, var(--color-text) 55%, transparent);">{{ c.count }}<i class="ph ph-arrow-right" style="font-size:14px; color:var(--color-accent); margin-left:auto;"></i></span>
           </button>
         </sc-for>
@@ -134,7 +134,7 @@
         <span style="display:inline-flex; width:52px; height:52px; align-items:center; justify-content:center; border-radius:13px; background:color-mix(in srgb, var(--color-accent-900) 62%, transparent); border:1px solid color-mix(in srgb, var(--color-accent) 40%, transparent); color:var(--color-accent); flex:none;"><i class="ph ph-book" style="font-size:26px;"></i></span>
         <div style="flex:1; min-width:260px;">
           <div style="font-family:var(--font-heading); font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--color-accent); margin-bottom:8px;">Du même auteur</div>
-          <h3 style="font-family:var(--font-heading); font-weight:500; font-size:22px; letter-spacing:-0.01em; margin:0 0 7px;">{{ roman.title }}</h3>
+          <h3 style="font-family:var(--font-heading); font-weight:800; font-size:22px; letter-spacing:-0.01em; margin:0 0 7px;">{{ roman.title }}</h3>
           <p class="prose" style="font-size:14.5px; line-height:1.55; margin:0; color:color-mix(in srgb, var(--color-text) 72%, transparent); max-width:74ch;">{{ roman.blurb }}</p>
         </div>
         <button class="btn btn-secondary" onClick="{{ roman.open }}" style="flex:none;">En savoir plus</button>
@@ -156,14 +156,14 @@
   <main style="max-width:980px; margin:0 auto; padding:44px 40px 90px;">
     <button class="btn btn-ghost" onClick="{{ goHome }}" style="margin-bottom:30px;"><i class="ph ph-arrow-left" style="font-size:15px; margin-right:7px;"></i>Accueil</button>
     <div style="display:flex; align-items:center; gap:14px; color:var(--color-accent); font-size:12px; letter-spacing:0.14em; text-transform:uppercase; font-family:var(--font-heading); margin-bottom:14px;"><i class="ph ph-list-numbers" style="font-size:17px;"></i>Index complet</div>
-    <h1 style="font-family:var(--font-heading); font-weight:500; font-size:clamp(32px,3.8vw,48px); letter-spacing:-0.02em; margin:0 0 12px;">Sommaire</h1>
+    <h1 style="font-family:var(--font-heading); font-weight:800; font-size:clamp(32px,3.8vw,48px); letter-spacing:-0.02em; margin:0 0 12px;">Sommaire</h1>
     <p class="prose" style="font-size:17px; line-height:1.6; margin:0 0 44px; max-width:64ch; color:color-mix(in srgb, var(--color-text) 80%, transparent);">Toutes les publications de la page, regroupées par thème et classées par date. {{ total }} articles en version originale.</p>
 
     <sc-for list="{{ sommaire }}" as="grp" hint-placeholder-count="6">
       <section style="margin-bottom:40px;">
         <div style="display:flex; align-items:baseline; gap:14px; padding-bottom:12px; border-bottom:1px solid var(--color-divider); margin-bottom:6px;">
           <span style="display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:9px; background:color-mix(in srgb, var(--color-accent-900) 60%, transparent); border:1px solid color-mix(in srgb, var(--color-accent) 38%, transparent); color:var(--color-accent); flex:none;"><i class="ph {{ grp.icon }}" style="font-size:18px;"></i></span>
-          <h2 style="font-family:var(--font-heading); font-weight:500; font-size:22px; letter-spacing:-0.01em; margin:0;">{{ grp.label }}</h2>
+          <h2 style="font-family:var(--font-heading); font-weight:800; font-size:22px; letter-spacing:-0.01em; margin:0;">{{ grp.label }}</h2>
           <span style="font-family:var(--font-heading); font-size:13px; color:color-mix(in srgb, var(--color-text) 52%, transparent); margin-left:auto;">{{ grp.count }}</span>
         </div>
         <sc-for list="{{ grp.items }}" as="a" hint-placeholder-count="4">
@@ -186,17 +186,17 @@
       <span style="display:inline-flex; align-items:center; justify-content:center; width:52px; height:52px; border-radius:13px; background:color-mix(in srgb, var(--color-accent-900) 62%, transparent); border:1px solid color-mix(in srgb, var(--color-accent) 40%, transparent); color:var(--color-accent);"><i class="ph {{ theme.icon }}" style="font-size:26px;"></i></span>
       <div style="font-family:var(--font-heading); font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:color-mix(in srgb, var(--color-text) 60%, transparent);">{{ theme.count }} · {{ theme.dateRange }}</div>
     </div>
-    <h1 style="font-family:var(--font-heading); font-weight:500; font-size:clamp(30px,3.6vw,46px); letter-spacing:-0.02em; margin:0 0 12px; max-width:22ch;">{{ theme.label }}</h1>
+    <h1 style="font-family:var(--font-heading); font-weight:800; font-size:clamp(30px,3.6vw,46px); letter-spacing:-0.02em; margin:0 0 12px; max-width:22ch;">{{ theme.label }}</h1>
     <p class="prose" style="font-size:17px; line-height:1.6; margin:0 0 36px; max-width:60ch; color:color-mix(in srgb, var(--color-text) 80%, transparent);">{{ theme.blurb }}</p>
     <div style="display:flex; flex-direction:column; gap:12px;">
       <sc-for list="{{ theme.articles }}" as="a" hint-placeholder-count="6">
         <button type="button" class="art-row" onClick="{{ a.open }}" style="display:grid; grid-template-columns:1fr auto; gap:22px; align-items:center; border:1px solid var(--color-divider); border-radius:var(--radius-md); padding:20px 22px; background:color-mix(in srgb, var(--color-section) 34%, transparent);">
           <div style="min-width:0;">
             <div style="display:flex; align-items:center; gap:12px; margin-bottom:9px;">
-              <sc-if value="{{ a.num }}" hint-placeholder-val="{{ false }}"><span style="font-family:var(--font-heading); font-weight:600; font-size:14px; color:var(--color-accent);">{{ a.numLabel }}</span></sc-if>
+              <sc-if value="{{ a.num }}" hint-placeholder-val="{{ false }}"><span style="font-family:var(--font-heading); font-weight:800; font-size:14px; color:var(--color-accent);">{{ a.numLabel }}</span></sc-if>
               <span class="tag tag-outline">{{ a.date }}</span>
             </div>
-            <span class="prose" style="display:block; font-family:var(--font-heading); font-weight:500; font-size:19px; line-height:1.25; letter-spacing:-0.01em; margin:0 0 7px;">{{ a.title }}</span>
+            <span class="prose" style="display:block; font-family:var(--font-heading); font-weight:800; font-size:19px; line-height:1.25; letter-spacing:-0.01em; margin:0 0 7px;">{{ a.title }}</span>
             <span class="prose" style="display:-webkit-box; font-size:14px; line-height:1.5; margin:0; color:color-mix(in srgb, var(--color-text) 64%, transparent); -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">{{ a.excerpt }}</span>
           </div>
           <i class="ph ph-arrow-right" style="font-size:18px; color:var(--color-accent);"></i>
@@ -214,7 +214,7 @@
       <span class="tag tag-accent">{{ article.themeLabel }}</span>
       <span class="tag tag-outline">{{ article.date }}</span>
     </div>
-    <h1 class="prose" style="font-family:var(--font-heading); font-weight:500; font-size:clamp(27px,3.2vw,40px); line-height:1.14; letter-spacing:-0.02em; margin:0 0 30px;">{{ article.displayTitle }}</h1>
+    <h1 class="prose" style="font-family:var(--font-heading); font-weight:800; font-size:clamp(27px,3.2vw,40px); line-height:1.14; letter-spacing:-0.02em; margin:0 0 30px;">{{ article.displayTitle }}</h1>
 
     <sc-for list="{{ article.blocks }}" as="block" hint-placeholder-count="5">
       <sc-if value="{{ block.isP }}" hint-placeholder-val="{{ true }}">
