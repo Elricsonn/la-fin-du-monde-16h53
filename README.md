@@ -49,4 +49,4 @@ Jusqu'au 18 décembre 2026, le site tenait dans une seule page (`16h53.dc.html`,
 - La publication n° 6 (thème `intro`, annonce du roman, 20 mai 2024) est dans les données mais dans aucun thème : le site ne la montre pas et ne la compte pas.
 - Quinze titres sont le début du texte, coupé par « … » (les publications d'origine n'avaient pas de titre).
 - Dix-neuf publications sur trente-neuf ont un lien vers leur source.
-- Publication n° 23 (« Question d'Olivier L. ») : la phrase « et l'équation de combustion de l'octane dans l'air, alors on a : » n'est suivie d'aucune équation ; elle manque dans les données.
+- Publication n° 23 (« Question d'Olivier L. ») : l'équation de combustion de l'octane, absente des données reprises de Facebook, a été remise après « alors on a : » le 18/12/2026 à la demande de Pascal ; elle est reprise de la publication n° 24.
