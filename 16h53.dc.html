@@ -85,7 +85,7 @@
           <div><p style="font-family:var(--font-heading); font-weight:800; font-size:clamp(30px,3.2vw,44px); line-height:1; margin:0; font-feature-settings:'tnum' 1;">+1,55&#8239;°C</p><p style="font-size:12.5px; letter-spacing:0.03em; text-transform:uppercase; margin:11px 0 0; color:color-mix(in srgb, var(--color-text) 62%, transparent);">réchauffement en 2024 vs 1850-1900</p><p style="font-size:11px; margin:6px 0 0; color:var(--color-accent-300);">1ʳᵉ année au-delà de +1,5&#8239;°C · OMM 2024</p></div>
           <div><p style="font-family:var(--font-heading); font-weight:800; font-size:clamp(30px,3.2vw,44px); line-height:1; margin:0; font-feature-settings:'tnum' 1;">423&#8239;ppm</p><p style="font-size:12.5px; letter-spacing:0.03em; text-transform:uppercase; margin:11px 0 0; color:color-mix(in srgb, var(--color-text) 62%, transparent);">de CO₂ en 2024, contre 280 en 1750</p><p style="font-size:11px; margin:6px 0 0; color:var(--color-accent-300);">record, +3,8 ppm en un an · NOAA</p></div>
           <div><p style="font-family:var(--font-heading); font-weight:800; font-size:clamp(30px,3.2vw,44px); line-height:1; margin:0; font-feature-settings:'tnum' 1;">57,1&#8239;Gt</p><p style="font-size:12.5px; letter-spacing:0.03em; text-transform:uppercase; margin:11px 0 0; color:color-mix(in srgb, var(--color-text) 62%, transparent);">d'eqCO₂ émis en 2023</p><p style="font-size:11px; margin:6px 0 0; color:var(--color-accent-300);">record mondial · PNUE 2024</p></div>
-          <div><p style="font-family:var(--font-heading); font-weight:800; font-size:clamp(30px,3.2vw,44px); line-height:1; margin:0; font-feature-settings:'tnum' 1;">{{ total }}</p><p style="font-size:12.5px; letter-spacing:0.03em; text-transform:uppercase; margin:11px 0 0; color:color-mix(in srgb, var(--color-text) 62%, transparent);">publications, en version originale</p><p style="font-size:11px; margin:6px 0 0; color:var(--color-accent-300);">archive 2021 → 2024</p></div>
+          <div><p style="font-family:var(--font-heading); font-weight:800; font-size:clamp(30px,3.2vw,44px); line-height:1; margin:0; font-feature-settings:'tnum' 1;">{{ total }}</p><p style="font-size:12.5px; letter-spacing:0.03em; text-transform:uppercase; margin:11px 0 0; color:color-mix(in srgb, var(--color-text) 62%, transparent);">publications, en version originale</p><p style="font-size:11px; margin:6px 0 0; color:var(--color-accent-300);">archive {{ archiveRange }}</p></div>
         </div>
         <div style="max-width:1200px; margin:0 auto; padding:0 40px 30px; font-size:11.5px; color:color-mix(in srgb, var(--color-text) 46%, transparent);">Indicateurs actualisés en juillet 2026 (OMM, NOAA, PNUE). Les articles ci-dessous conservent les chiffres d'origine de leur date de publication.</div>
       </div>
@@ -225,12 +225,12 @@
       </sc-if>
       <sc-if value="{{ block.isImg }}" hint-placeholder-val="{{ false }}">
         <figure style="margin:28px 0; background:#f4f4f7; border-radius:var(--radius-md); padding:14px; box-shadow:var(--shadow-sm);">
-          <img src="{{ block.src }}" loading="lazy" style="display:block; width:100%; height:auto; border-radius:4px;">
+          <img src="{{ block.src }}" alt="{{ block.alt }}" loading="lazy" style="display:block; width:100%; height:auto; border-radius:4px;">
         </figure>
       </sc-if>
       <sc-if value="{{ block.isFig }}" hint-placeholder-val="{{ false }}">
         <figure style="margin:30px 0; border:1px solid var(--color-divider); border-radius:var(--radius-md); padding:24px 26px 20px; background:radial-gradient(700px 300px at 100% 0%, color-mix(in srgb, var(--color-accent-900) 32%, transparent), transparent 62%), color-mix(in srgb, var(--color-section) 42%, transparent);">
-          <img src="{{ block.src }}" loading="lazy" style="display:block; width:100%; height:auto;">
+          <img src="{{ block.src }}" alt="{{ block.alt }}" loading="lazy" style="display:block; width:100%; height:auto;">
           <figcaption style="margin-top:14px; padding-top:12px; border-top:1px solid color-mix(in srgb, var(--color-divider) 70%, transparent); font-size:12.5px; line-height:1.5; color:color-mix(in srgb, var(--color-text) 58%, transparent);">{{ block.cap }}</figcaption>
         </figure>
       </sc-if>
@@ -275,13 +275,63 @@ class Component extends DCLogic {
     if (!this.state.posts) {
       let tries = 0;
       const t = setInterval(() => {
-        if (typeof window !== "undefined" && window.POSTS) { this.setState({ posts: window.POSTS }); clearInterval(t); }
+        if (typeof window !== "undefined" && window.POSTS) { this.setState({ posts: window.POSTS }); clearInterval(t); this._applyRoute(); }
         else if (++tries > 80) clearInterval(t);
       }, 40);
     }
+    // L'adresse commande la vue : #/theme/climat, #/article/27, #/sommaire.
+    // Chaque page a donc un lien que l'on peut partager, et le bouton Retour
+    // du navigateur revient à la vue précédente.
+    if (typeof window !== "undefined") {
+      this._onHash = () => this._applyRoute();
+      window.addEventListener("hashchange", this._onHash);
+      this._applyRoute();
+    }
     this._typeset();
+    this._setTitle();
   }
-  componentDidUpdate() { this._typeset(); }
+  componentWillUnmount() { if (typeof window !== "undefined" && this._onHash) window.removeEventListener("hashchange", this._onHash); }
+  componentDidUpdate() { this._typeset(); this._setTitle(); }
+
+  // Lit l'adresse et en déduit la vue. Une adresse inconnue ramène à l'accueil.
+  _readRoute() {
+    const parts = ((typeof window !== "undefined" && window.location.hash) || "").replace(/^#\/?/, "").split("/");
+    const posts = this.state.posts || (typeof window !== "undefined" && window.POSTS) || [];
+    if (parts[0] === "sommaire") return { view: "sommaire", cat: null, id: null };
+    if (parts[0] === "theme" && this._order().indexOf(parts[1]) >= 0) return { view: "theme", cat: parts[1], id: null };
+    if (parts[0] === "article") {
+      const p = posts.find(x => String(x.id) === parts[1]);
+      if (p && this._order().indexOf(p.cat) >= 0) return { view: "article", cat: p.cat, id: p.id };
+    }
+    return { view: "home", cat: null, id: null };
+  }
+
+  _applyRoute() {
+    const r = this._readRoute();
+    if (r.view !== this.state.view || r.cat !== this.state.cat || r.id !== this.state.id) this.setState(r);
+  }
+
+  _hashFor(view, cat, id) {
+    if (view === "theme") return "#/theme/" + cat;
+    if (view === "article") return "#/article/" + id;
+    if (view === "sommaire") return "#/sommaire";
+    return "";
+  }
+
+  // Le titre de l'onglet suit la vue : c'est lui que retiennent l'historique et les favoris.
+  _setTitle() {
+    if (typeof document === "undefined") return;
+    const site = "16h53 — La fin du monde, c'est pour demain";
+    let t = "La fin du monde, c'est pour demain ; à 16h53";
+    const s = this.state;
+    if (s.view === "sommaire") t = "Sommaire · " + site;
+    else if (s.view === "theme" && this._meta()[s.cat]) t = this._meta()[s.cat].label + " · " + site;
+    else if (s.view === "article") {
+      const p = (s.posts || []).find(x => x.id === s.id);
+      if (p) t = this._title(p) + " · " + site;
+    }
+    if (document.title !== t) document.title = t;
+  }
 
   _typeset() {
     const run = (n) => {
@@ -297,7 +347,25 @@ class Component extends DCLogic {
     setTimeout(() => run(0), 60);
   }
 
-  _nav(view, cat, id) { this.setState({ view, cat: cat || null, id: (id != null ? id : null) }); if (typeof window !== "undefined") window.scrollTo(0, 0); }
+  _nav(view, cat, id) {
+    this.setState({ view, cat: cat || null, id: (id != null ? id : null) });
+    if (typeof window === "undefined") return;
+    const h = this._hashFor(view, cat, id);
+    if ((window.location.hash || "") !== h) {
+      // history.pushState ne déclenche pas hashchange : la vue est déjà posée ci-dessus.
+      try { window.history.pushState(null, "", h || (window.location.pathname + window.location.search)); }
+      catch (e) { window.location.hash = h; }
+    }
+    window.scrollTo(0, 0);
+  }
+
+  // Les dates sont écrites « 05 oct 2021 » : on en tire un nombre pour pouvoir classer.
+  _ts(p) {
+    const mois = { jan: 1, "fév": 2, fev: 2, mar: 3, mars: 3, avr: 4, mai: 5, juin: 6, juil: 7, "août": 8, aout: 8, sep: 9, sept: 9, oct: 10, nov: 11, "déc": 12, dec: 12 };
+    const m = /^(\d{1,2})\s+(\S+?)\.?\s+(\d{4})$/.exec((p.date || "").trim());
+    if (!m || !mois[m[2].toLowerCase()]) return 0;
+    return Number(m[3]) * 10000 + mois[m[2].toLowerCase()] * 100 + Number(m[1]);
+  }
 
   _meta() {
     return {
@@ -317,6 +385,7 @@ class Component extends DCLogic {
   _list(cat) {
     let l = (this.state.posts || []).filter(p => p.cat === cat);
     if (cat === "serie") l = [...l].sort((a, b) => (a.order || 0) - (b.order || 0));
+    else l = [...l].sort((a, b) => this._ts(a) - this._ts(b));   // du plus ancien au plus récent
     return l;
   }
 
@@ -358,6 +427,7 @@ class Component extends DCLogic {
         return {
           isP: b.t === "p" && !isUrl, isImg: b.t === "img", isSlot: b.t === "slot", isFig: b.t === "fig", isLink,
           v, src: b.src || "", cap: b.cap || "", href: isLink ? v.trim() : "", linkText,
+          alt: b.cap || ("Illustration de la publication du " + p.date),
           slotId: "slot-" + p.id + "-" + bi
         };
       })
@@ -391,8 +461,6 @@ class Component extends DCLogic {
     const sommOrder = [...order];
     const sommaire = sommOrder.map(k => {
       let l = this._list(k);
-      if (k === "serie") l = [...l].sort((a, b) => (a.order || 0) - (b.order || 0));
-      else l = [...l].sort((a, b) => (a.ts || 0) - (b.ts || 0));
       const n = l.length;
       return {
         cat: k, label: meta[k].label, icon: meta[k].icon,
@@ -429,9 +497,8 @@ class Component extends DCLogic {
         const p = l[idx];
         article = this._prep(p);
         article.themeLabel = meta[k].short;
-        const toHome = (k === "roman");
-        article.backLabel = toHome ? "Accueil" : meta[k].short;
-        article.backOpen = () => toHome ? this._nav("home") : this._nav("theme", k);
+        article.backLabel = meta[k].short;
+        article.backOpen = () => this._nav("theme", k);
         const prev = l[idx - 1], next = l[idx + 1];
         article.hasPrev = !!prev; article.hasNext = !!next;
         if (prev) { article.prevTitle = this._title(prev); article.prevOpen = () => this._nav("article", k, prev.id); }
@@ -439,8 +506,13 @@ class Component extends DCLogic {
       }
     }
 
+    // Ne sont comptées que les publications que le site donne réellement à lire.
+    const listed = (this.state.posts || []).filter(p => order.indexOf(p.cat) >= 0);
+    const years = listed.map(p => Math.floor(this._ts(p) / 10000)).filter(y => y > 0);
+    const archiveRange = years.length ? Math.min(...years) + " → " + Math.max(...years) : "";
+
     return {
-      total: (this.state.posts || []).length,
+      total: listed.length, archiveRange,
       isHome: this.state.view === "home",
       isTheme: this.state.view === "theme" && !!theme,
       isArticle: this.state.view === "article" && !!article,
