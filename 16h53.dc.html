@@ -36,6 +36,14 @@
     outline:2px solid var(--color-accent); outline-offset:3px;
   }
   .prose { text-wrap:pretty; }
+  /* Téléphone : les marges latérales de 40 px (classe « bord ») mangeaient un
+     quart de l'écran ; elles passent à 18 px, et les lignes du sommaire
+     resserrent leur colonne de date. */
+  @media (max-width:640px) {
+    .bord { padding-left:18px !important; padding-right:18px !important; }
+    nav.bord { gap:16px !important; }
+    .art-row { column-gap:12px !important; }
+  }
   .katex { color:inherit; font-size:1.05em; }
   .katex-display { margin:22px 0 !important; text-align:left; overflow-x:auto; overflow-y:hidden; padding:2px 0; }
   .katex-display > .katex { text-align:left; }
@@ -51,7 +59,7 @@
 
 <div style="min-height:100vh; color:var(--color-text); font-family:var(--font-body); background:radial-gradient(1200px 760px at 84% -180px, color-mix(in srgb, var(--color-accent-900) 66%, transparent), transparent 60%), radial-gradient(1100px 820px at -12% 108%, color-mix(in srgb, black 34%, transparent), transparent 55%), var(--color-bg);">
 
-  <nav style="position:sticky; top:0; z-index:60; display:flex; align-items:center; gap:22px; padding:15px 40px; background:color-mix(in srgb, #0f111c 86%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--color-divider); overflow-x:auto;">
+  <nav class="bord" style="position:sticky; top:0; z-index:60; display:flex; align-items:center; gap:22px; padding:15px 40px; background:color-mix(in srgb, #0f111c 86%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--color-divider); overflow-x:auto;">
     <button type="button" class="navlink" onClick="{{ goHome }}" style="font-size:19px; font-weight:500; color:var(--color-text); margin-right:auto; letter-spacing:-0.01em;">16<span style="color:var(--color-accent);">h</span>53</button>
     <sc-for list="{{ navThemes }}" as="t" hint-placeholder-count="7">
       <button type="button" class="navlink" onClick="{{ t.open }}">{{ t.short }}</button>
@@ -67,7 +75,7 @@
       <div style="position:relative; height:min(90vh,820px); min-height:600px; overflow:hidden;">
         <div class="lighten" style="position:absolute; inset:0; transform:scale(2.35); transform-origin:center;"><image-slot id="heroFire2" shape="rect" src="assets/terre-en-feu.jpg" fit="contain" placeholder="Terre en feu" style="width:100%; height:100%;"></image-slot></div>
         <div style="position:absolute; inset:0; background:linear-gradient(180deg, color-mix(in srgb, #0f111c 58%, transparent) 0%, color-mix(in srgb, #0f111c 22%, transparent) 42%, color-mix(in srgb, #0f111c 92%, transparent) 100%);"></div>
-        <div style="position:absolute; inset:0; z-index:1; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; text-align:center; padding:0 40px 64px;">
+        <div class="bord" style="position:absolute; inset:0; z-index:1; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; text-align:center; padding:0 40px 64px;">
           <div style="max-width:1120px;">
             <div style="font-family:var(--font-heading); font-size:clamp(11px,1vw,13px); letter-spacing:0.3em; text-transform:uppercase; color:var(--color-accent); margin-bottom:48px;">La fin du monde, c'est pour demain&#8239;; à</div>
             <div style="font-family:var(--font-heading); font-weight:800; font-size:clamp(92px,17vw,224px); line-height:0.78; letter-spacing:-0.05em; text-shadow:0 0 80px color-mix(in srgb, var(--color-accent) 50%, transparent);">16<span style="color:var(--color-accent);">h</span>53</div>
@@ -81,18 +89,18 @@
       </div>
 
       <div style="position:relative; z-index:1; background:radial-gradient(900px 420px at 85% -40%, color-mix(in srgb, var(--color-section-glow) 66%, transparent), transparent 64%), var(--color-section); border-top:1px solid var(--color-divider); border-bottom:1px solid var(--color-divider);">
-        <div style="max-width:1200px; margin:0 auto; padding:38px 40px; display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:28px;">
+        <div class="bord" style="max-width:1200px; margin:0 auto; padding:38px 40px; display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:28px;">
           <div><p style="font-family:var(--font-heading); font-weight:800; font-size:clamp(30px,3.2vw,44px); line-height:1; margin:0; font-feature-settings:'tnum' 1;">+1,55&#8239;°C</p><p style="font-size:12.5px; letter-spacing:0.03em; text-transform:uppercase; margin:11px 0 0; color:color-mix(in srgb, var(--color-text) 62%, transparent);">réchauffement en 2024 vs 1850-1900</p><p style="font-size:11px; margin:6px 0 0; color:var(--color-accent-300);">1ʳᵉ année au-delà de +1,5&#8239;°C · OMM 2024</p></div>
           <div><p style="font-family:var(--font-heading); font-weight:800; font-size:clamp(30px,3.2vw,44px); line-height:1; margin:0; font-feature-settings:'tnum' 1;">423&#8239;ppm</p><p style="font-size:12.5px; letter-spacing:0.03em; text-transform:uppercase; margin:11px 0 0; color:color-mix(in srgb, var(--color-text) 62%, transparent);">de CO₂ en 2024, contre 280 en 1750</p><p style="font-size:11px; margin:6px 0 0; color:var(--color-accent-300);">record, +3,8 ppm en un an · NOAA</p></div>
           <div><p style="font-family:var(--font-heading); font-weight:800; font-size:clamp(30px,3.2vw,44px); line-height:1; margin:0; font-feature-settings:'tnum' 1;">57,1&#8239;Gt</p><p style="font-size:12.5px; letter-spacing:0.03em; text-transform:uppercase; margin:11px 0 0; color:color-mix(in srgb, var(--color-text) 62%, transparent);">d'eqCO₂ émis en 2023</p><p style="font-size:11px; margin:6px 0 0; color:var(--color-accent-300);">record mondial · PNUE 2024</p></div>
           <div><p style="font-family:var(--font-heading); font-weight:800; font-size:clamp(30px,3.2vw,44px); line-height:1; margin:0; font-feature-settings:'tnum' 1;">{{ total }}</p><p style="font-size:12.5px; letter-spacing:0.03em; text-transform:uppercase; margin:11px 0 0; color:color-mix(in srgb, var(--color-text) 62%, transparent);">publications, en version originale</p><p style="font-size:11px; margin:6px 0 0; color:var(--color-accent-300);">archive {{ archiveRange }}</p></div>
         </div>
-        <div style="max-width:1200px; margin:0 auto; padding:0 40px 30px; font-size:11.5px; color:color-mix(in srgb, var(--color-text) 46%, transparent);">Indicateurs actualisés en juillet 2026 (OMM, NOAA, PNUE). Les articles ci-dessous conservent les chiffres d'origine de leur date de publication.</div>
+        <div class="bord" style="max-width:1200px; margin:0 auto; padding:0 40px 30px; font-size:11.5px; color:color-mix(in srgb, var(--color-text) 46%, transparent);">Indicateurs actualisés en juillet 2026 (OMM, NOAA, PNUE). Les articles ci-dessous conservent les chiffres d'origine de leur date de publication.</div>
       </div>
     </section>
 
     <!-- Featured: le dossier en 6 volets -->
-    <section style="max-width:1200px; margin:0 auto; padding:76px 40px 8px;">
+    <section class="bord" style="max-width:1200px; margin:0 auto; padding:76px 40px 8px;">
       <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-bottom:26px;">
         <div>
           <div style="display:flex; align-items:center; gap:12px; color:var(--color-accent); font-size:12px; letter-spacing:0.14em; text-transform:uppercase; font-family:var(--font-heading); margin-bottom:12px;"><i class="ph ph-graduation-cap" style="font-size:17px;"></i>Par où commencer</div>
@@ -111,7 +119,7 @@
     </section>
 
     <!-- Explore by theme -->
-    <section id="themes" style="max-width:1200px; margin:0 auto; padding:72px 40px 88px;">
+    <section id="themes" class="bord" style="max-width:1200px; margin:0 auto; padding:72px 40px 88px;">
       <div style="display:flex; align-items:center; gap:12px; color:var(--color-accent); font-size:12px; letter-spacing:0.14em; text-transform:uppercase; font-family:var(--font-heading); margin-bottom:12px;"><i class="ph ph-squares-four" style="font-size:17px;"></i>Toutes les thématiques</div>
       <h2 style="font-family:var(--font-heading); font-weight:800; font-size:clamp(26px,3vw,40px); letter-spacing:-0.02em; margin:0 0 30px;">Explorer par thème</h2>
       <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(232px,1fr)); gap:14px;">
@@ -129,7 +137,7 @@
     </section>
 
     <sc-if value="{{ roman }}" hint-placeholder-val="{{ false }}">
-    <section style="max-width:1200px; margin:0 auto; padding:0 40px 80px;">
+    <section class="bord" style="max-width:1200px; margin:0 auto; padding:0 40px 80px;">
       <a class="theme-card" href="../le-7e-initie/index.html" style="display:flex; text-decoration:none; color:inherit; text-align:left; border:1px solid var(--color-divider); border-radius:var(--radius-md); padding:28px 30px; background:color-mix(in srgb, var(--color-section) 40%, transparent); display:flex; gap:26px; align-items:center; flex-wrap:wrap;">
         <span style="display:inline-flex; width:52px; height:52px; align-items:center; justify-content:center; border-radius:13px; background:color-mix(in srgb, var(--color-accent-900) 62%, transparent); border:1px solid color-mix(in srgb, var(--color-accent) 40%, transparent); color:var(--color-accent); flex:none;"><i class="ph ph-book" style="font-size:26px;"></i></span>
         <div style="flex:1; min-width:260px;">
@@ -143,7 +151,7 @@
     </sc-if>
 
     <footer style="border-top:1px solid var(--color-divider);">
-      <div style="max-width:1200px; margin:0 auto; padding:40px 40px 72px; display:flex; flex-wrap:wrap; gap:16px; align-items:baseline; justify-content:space-between;">
+      <div class="bord" style="max-width:1200px; margin:0 auto; padding:40px 40px 72px; display:flex; flex-wrap:wrap; gap:16px; align-items:baseline; justify-content:space-between;">
         <div style="font-family:var(--font-heading); font-size:18px;">16<span style="color:var(--color-accent);">h</span>53 — <span style="color:color-mix(in srgb, var(--color-text) 58%, transparent); font-size:14px;">La fin du monde, c'est pour demain</span></div>
         <div style="font-size:13px; color:color-mix(in srgb, var(--color-text) 52%, transparent);">Archive restituée en version originale · {{ total }} publications</div>
       </div>
@@ -153,7 +161,7 @@
 
   <!-- ═══════════ SOMMAIRE ═══════════ -->
   <sc-if value="{{ isSommaire }}" hint-placeholder-val="{{ false }}">
-  <main style="max-width:980px; margin:0 auto; padding:44px 40px 90px;">
+  <main class="bord" style="max-width:980px; margin:0 auto; padding:44px 40px 90px;">
     <button class="btn btn-ghost" onClick="{{ goHome }}" style="margin-bottom:30px;"><i class="ph ph-arrow-left" style="font-size:15px; margin-right:7px;"></i>Accueil</button>
     <div style="display:flex; align-items:center; gap:14px; color:var(--color-accent); font-size:12px; letter-spacing:0.14em; text-transform:uppercase; font-family:var(--font-heading); margin-bottom:14px;"><i class="ph ph-list-numbers" style="font-size:17px;"></i>Index complet</div>
     <h1 style="font-family:var(--font-heading); font-weight:800; font-size:clamp(32px,3.8vw,48px); letter-spacing:-0.02em; margin:0 0 12px;">Sommaire</h1>
@@ -180,7 +188,7 @@
 
   <!-- ═══════════ THEME INDEX ═══════════ -->
   <sc-if value="{{ isTheme }}" hint-placeholder-val="{{ false }}">
-  <main style="max-width:900px; margin:0 auto; padding:44px 40px 90px;">
+  <main class="bord" style="max-width:900px; margin:0 auto; padding:44px 40px 90px;">
     <button class="btn btn-ghost" onClick="{{ goHome }}" style="margin-bottom:30px;"><i class="ph ph-arrow-left" style="font-size:15px; margin-right:7px;"></i>Accueil</button>
     <div style="display:flex; align-items:center; gap:16px; margin-bottom:14px;">
       <span style="display:inline-flex; align-items:center; justify-content:center; width:52px; height:52px; border-radius:13px; background:color-mix(in srgb, var(--color-accent-900) 62%, transparent); border:1px solid color-mix(in srgb, var(--color-accent) 40%, transparent); color:var(--color-accent);"><i class="ph {{ theme.icon }}" style="font-size:26px;"></i></span>
@@ -208,7 +216,7 @@
 
   <!-- ═══════════ ARTICLE ═══════════ -->
   <sc-if value="{{ isArticle }}" hint-placeholder-val="{{ false }}">
-  <main style="max-width:760px; margin:0 auto; padding:44px 40px 90px;">
+  <main class="bord" style="max-width:760px; margin:0 auto; padding:44px 40px 90px;">
     <button class="btn btn-ghost" onClick="{{ article.backOpen }}" style="margin-bottom:28px;"><i class="ph ph-arrow-left" style="font-size:15px; margin-right:7px;"></i>{{ article.backLabel }}</button>
     <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px;">
       <span class="tag tag-accent">{{ article.themeLabel }}</span>
